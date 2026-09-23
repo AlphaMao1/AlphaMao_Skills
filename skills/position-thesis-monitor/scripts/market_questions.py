@@ -1,0 +1,15 @@
+"""Market-channel typed judgments feed the shared hypothesis workflow."""
+VERSION='ptm-market-3.0'
+def build(plan, observation, signal):
+    hypotheses=[{k:h.get(k) for k in ('id','claim','counter_condition','market_role')} for h in plan['hypotheses']]
+    state={'case_id':plan['id'],'hypotheses':hypotheses,'market_observation':observation,'computed_market_signal':signal,'news_coverage':'No explanatory news supplied. This does not establish that no event occurred.'}
+    safety='Use supplied computed features; do not do arithmetic or invent news. Missing metrics remain unknown. Ordinary small fluctuations do not challenge every business hypothesis. A major move can require action before news exists. '
+    q={
+      'trend':{'type':'choice','instructions':safety+'What daily-chart trend is supported? One observation cannot establish a durable trend.','criteria':{'strengthening':'Strengthening price trend.','weakening':'Weakening price trend.','range':'Sideways or mixed trend.','unknown':'Insufficient history or inconsistent evidence.'}},
+      'move_type':{'type':'choice','instructions':safety+'Classify this change from magnitude, persistence, drawdown and context.','criteria':{'ordinary':'Ordinary fluctuation without material deterioration.','pullback':'Limited pullback within an otherwise supported trend.','persistent_weakness':'Sustained weakness with meaningful cumulative deterioration.','shock':'Sharp material market disruption.','unknown':'Cannot classify.'}},
+      'market_scope':{'type':'choice','instructions':safety+'Does supplied benchmark comparison establish common versus company-specific movement? Without an aligned benchmark choose unknown.','criteria':{'broad':'Mainly shared market or sector movement.','specific':'Pronounced target-specific deviation.','mixed':'Both common and target-specific movement.','unknown':'No adequate aligned comparison.'}},
+      'next_research':{'type':'choice','instructions':safety+'What needs investigation? This cannot cancel mandatory code-enforced review.','criteria':{'record_only':'No material unresolved issue.','market_explanation':'Investigate benchmarks, volume, news, liquidity or expectations.','data_quality':'Verify market data or corporate actions first.','hypothesis_recheck':'Recheck assumptions and risk conditions.','unknown':'More context needed.'}}
+    }
+    for i in range(len(hypotheses)):
+        q[f'h{i}_market_effect']={'type':'choice','instructions':safety+f'How does this observation affect hypotheses[{i}].claim? Direct counterevidence applies to an explicitly market/price/path claim. Price alone does not report a new revenue or margin figure, but material price evidence can pressure a business assumption.','criteria':{'supports':'Supports an explicitly market-related expectation.','direct_counter':'Directly conflicts with a stated market/price/path condition.','indirect_pressure':'Material pressure to recheck, without proving an operating fact false.','not_linked':'Does not materially bear on this claim.','insufficient_context':'Effect cannot be resolved.'}}
+    return {'model':'jev-1.13.0','state':state,'questions':q}

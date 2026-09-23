@@ -1,0 +1,4 @@
+interface:
+  display_name: "持仓论点监控 · Jev"
+  short_description: "以 Jev 批量处理持仓证据，跟踪论点变化、组织复核并支持历史事件回放"
+  default_prompt: "使用 $position-thesis-monitor 建立持仓监控，或按历史时点回放披露并展示判断变化。"

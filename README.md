@@ -4,7 +4,7 @@
 
 #### 我在小红书分享的 AI Agent Skills，都整理在这里
 
-[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-11-10B981?style=for-the-badge)](#skills)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-8B5CF6?style=for-the-badge)](#install)
 [![Codex](https://img.shields.io/badge/Codex-Ready-111827?style=for-the-badge&logo=openai&logoColor=white)](#install)
 [![Xiaohongshu](https://img.shields.io/badge/小红书-Alpha%20Mao-FF2442?style=for-the-badge)](#about)
@@ -36,6 +36,7 @@
 | 直觉泵 | 把《直觉泵》的 77 个思考工具变成 Agent 可以路由、学习和调用的思考工具箱 | 把《直觉泵》的77个思考工具变成一个 skill<br><http://xhslink.com/o/5LGsU9I2FoV> | [`skills/intuition-pumps`](./skills/intuition-pumps/) |
 | Stanford Vibe Coding Course | 把 Stanford CS146S / vibe coding 课程变成可跟踪的学习系统 | 斯坦福 Vibe Coding 课程学习系统开源<br><http://xhslink.com/o/1qmfBbWYKku> | [`skills/stanford-vibe-coding-course`](./skills/stanford-vibe-coding-course/) |
 | Notion Course Pack Init | 把一本书或一门课程初始化成可在 ChatGPT 中持续学习、在 Notion 中保存真实进度的 Course Pack | 怎么用 AI 快速读懂一本书<br><http://xhslink.com/o/AAYwJyc1roT> | [`skills/notion-course-pack-init`](./skills/notion-course-pack-init/) |
+| Position Thesis Monitor · Jev | 用程序、Jev 与宿主 Agent 分工处理资料和行情，追踪持有理由的变化 | 我把 Jev 接进了持仓监控 Skill<br><https://xhslink.cn/o/1TlpO5emmFE> | [`skills/position-thesis-monitor`](./skills/position-thesis-monitor/) |
 | Pick Movie Theater | 按影片版本、位置、具体影厅和场次证据推荐影院、影厅与座位 | 《蜘蛛侠》《奥德赛》看什么厅？<br> | [`skills/pick-movie-theater`](./skills/pick-movie-theater/) |
 
 ---
@@ -327,6 +328,34 @@ git clone https://github.com/AlphaMao1/AlphaMao_Skills.git
 ```
 
 → [README](./skills/notion-course-pack-init/README.md) · [SKILL.md](./skills/notion-course-pack-init/SKILL.md) · 小红书讲解：<http://xhslink.com/o/AAYwJyc1roT>
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>
+
+### Position Thesis Monitor · Jev
+
+> 每天把新闻、报告和行情放回持有理由，筛出值得更新和深入调查的问题。
+
+程序整理来源、计算指标并管理状态；Jev 处理高频的资料与行情判断；宿主 Agent 对证据分歧展开研究。模拟案例可以从一份计划和一条行情开始。
+
+**适合**
+
+- 跟踪一家公司及其持有理由的变化
+- 将日常信息筛选、行情复核和深入研究分开处理
+- 按信息公开时间回放历史事件
+
+**触发方式**
+
+```text
+用 Jev 建立一个持仓论点监控计划
+今天的新闻和行情改变了哪些持有理由？
+回放这份财报发布后的几天，看看系统怎样处理
+```
+
+→ [README](./skills/position-thesis-monitor/README.md) · [SKILL.md](./skills/position-thesis-monitor/SKILL.md) · [小红书讲解](https://xhslink.cn/o/1TlpO5emmFE)
 
 </td></tr>
 </table>

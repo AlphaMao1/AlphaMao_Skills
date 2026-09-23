@@ -81,6 +81,15 @@
     "status": "public"
   },
   {
+    "name": "position-thesis-monitor",
+    "display_name": "Position Thesis Monitor · Jev",
+    "path": "skills/position-thesis-monitor",
+    "skill_md": "skills/position-thesis-monitor/SKILL.md",
+    "xiaohongshu_title": "我把 Jev 接进了持仓监控 Skill",
+    "xiaohongshu_url": "https://xhslink.cn/o/1TlpO5emmFE",
+    "status": "public"
+  },
+  {
     "name": "pick-movie-theater",
     "display_name": "Pick Movie Theater",
     "path": "skills/pick-movie-theater",

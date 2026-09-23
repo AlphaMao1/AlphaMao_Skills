@@ -1,0 +1,29 @@
+{
+  "id": "DEMO",
+  "mode": "simulation",
+  "effective_at": "2026-01-01T00:00:00-05:00",
+  "asset": {"ticker": "DEMO", "market": "SIMULATION"},
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "示例公司的一项业务需求正在转化为收入增长",
+      "counter_condition": "公司明确报告该业务的需求或收入实质下降",
+      "status": "draft",
+      "origin": "simulation"
+    }
+  ],
+  "baseline": [],
+  "sources": [
+    {
+      "id": "demo-disclosure",
+      "family": "issuer:demo",
+      "kind": "primary",
+      "url_prefix": "https://example.com/disclosures/",
+      "cadence": "manual"
+    }
+  ],
+  "budget": {"max_calls": 20, "max_events": 10, "max_chunks_per_event": 20},
+  "policy": {"review_confidence": 0.8, "calibration_status": "pilot", "review_positive_evidence": true},
+  "expected_events": [],
+  "actions": []
+}

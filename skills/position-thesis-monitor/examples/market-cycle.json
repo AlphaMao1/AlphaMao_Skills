@@ -1,0 +1,17 @@
+{
+  "documents": [],
+  "market_observations": [
+    {
+      "as_of": "2026-01-02T16:00:00-05:00",
+      "currency": "USD",
+      "adjustment": "raw",
+      "provider": "synthetic-example",
+      "source_url": "https://example.com/demo-market",
+      "values": {
+        "close": {"value": 100, "unit": "USD"},
+        "daily_return": {"value": 0, "unit": "ratio"},
+        "volume": {"value": 1000, "unit": "shares"}
+      }
+    }
+  ]
+}
