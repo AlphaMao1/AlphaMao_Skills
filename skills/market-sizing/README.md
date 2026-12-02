@@ -1,6 +1,10 @@
 # Market Sizing
 
-最新版与完整维护版本已迁至金融投研作品集主源：
+This skill is maintained in the financial research toolkit repository (**[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab)**) to avoid duplicate copies.
 
-- **Canonical Source**：https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing
-- **Portfolio Hub**：https://github.com/AlphaMao1/investment-ai-lab
+- **Canonical Source**: https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing
+- **Install directly**: `npx skills add AlphaMao1/investment-ai-lab --skill market-sizing`
+
+---
+
+本技能最新完整版本维护于金融投研工具集 **[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md)**，本目录仅作跳转保留。

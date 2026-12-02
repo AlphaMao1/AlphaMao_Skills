@@ -2,19 +2,19 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Structured curriculum navigator, Obsidian study workspace, and assignment reviewer for Stanford CS146S (*The Modern Software Developer*).
+**Actually finish Stanford CS146S (*The Modern Software Developer*) instead of just bookmarking the syllabus — get week-by-week guidance, active-recall reviews, Obsidian notes, and honest feedback on your assignments.**
 
-## Design Guardrails
+## Why This Exists
 
-- **Active Recall Over Passive Reading**: Organizes lectures, readings, and exercises around spaced review and concept explanation.
-- **Structured Assignment Feedback**: Evaluates submitted homework against course objectives instead of dumping boilerplate answers.
-- **Persistent Course State**: Integrates cleanly with Obsidian Markdown and JSON Canvas study notes.
+Stanford's CS146S is one of the best courses on building software with AI coding agents — yet self-studying an open course alone usually stalls around Week 3. Watching slides passively doesn't stick, and pasting an assignment into a chatbot just spits out a full solution instead of teaching you what you missed.
 
-## What It Does
+**Stanford Vibe Coding Course** turns CS146S into a persistent, structured self-study companion that tracks your week-by-week progress, explains key ideas with real examples, helps you build lasting Obsidian notes, and reviews your homework against the course objectives.
 
-- Tracks week-by-week progress across Stanford CS146S modules and translated study references.
-- Explains core AI-assisted software engineering concepts with concrete examples.
-- Provides templates and structured evaluation rubrics under `templates/` and `references/`.
+## What You Get
+
+- **Week-by-week curriculum navigation** — always knows where you are in CS146S, including translated study references for Chinese learners.
+- **Active recall & Obsidian integration** — generates clean Markdown notes and JSON Canvas concept maps with spaced-review check-ins.
+- **Real assignment feedback, not spoiler dumps** — reviews your submitted work against course rubrics and points out what to sharpen next.
 
 ## Quick Install
 
@@ -22,8 +22,17 @@ Structured curriculum navigator, Obsidian study workspace, and assignment review
 npx skills add AlphaMao1/AlphaMao_Skills --skill stanford-vibe-coding-course
 ```
 
-Full execution rules and schemas live in [`SKILL.md`](./SKILL.md).
+Example prompt:
+
+> *"Let's start Week 2 of Stanford CS146S — walk me through the core ideas, quiz me on the key concepts, and save a summary note for Obsidian."*
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More workflows at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE).*
+## For AI Agents & Developers
+
+- **Study Architecture**: Combines week-by-week curriculum routing, active-recall prompts, Obsidian Markdown / JSON Canvas templates (`templates/`), translated references (`translations/`), and structured assignment evaluation rubrics (`references/`).
+- **Full Protocol**: See [`SKILL.md`](./SKILL.md), `references/`, `templates/`, and `translations/`.
+
+---
+
+*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE).*

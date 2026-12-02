@@ -6,58 +6,45 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Production-grade `SKILL.md` agent workflows for Claude Code, Codex, Antigravity, and open agent hosts — covering creator research tracking, structured thinking tools, UI showreel pipelines, and persistent study workspaces.
+**Ready-to-use AI agent skills built from real everyday workflows — track creators without drowning in feeds, untangle stuck thinking, actually finish books and courses with AI, produce consistent UI demo videos, and pick the right movie theater.**
 
-**Core Design Guardrails**
-- **Workflow Protocol Over Prompt Snippets**: Every skill defines clear scope boundaries, progressive reference disclosure, and concrete deliverables — never one-shot generic prompts.
-- **Deterministic Computation Boundary**: Parsing, validation, transcript fetching, and state scaffolding run in deterministic local scripts; the LLM focuses on synthesis and judgment.
-- **Single Canonical Source**: General-purpose skills live here; canonical financial research systems live in **[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab)** and standalone repositories (backward-compatible stubs remain under `skills/`).
+> Looking for fundamental investment research tools? Check out **[research-studio](https://github.com/AlphaMao1/research-studio)** ([Live Demo](https://research-studio-856206696998.us-central1.run.app)), **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)**, and the full hub at **[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab)**.
 
 ---
 
-### Workflow Map
+## Pick a Skill
 
-```mermaid
-flowchart LR
-    subgraph RT["1. Information & Thinking"]
-      CRT["creator-research-tracker<br/>X / YouTube / Newsletter Dossier Intake"]
-      IP["intuition-pumps<br/>77 Dennett Thinking Tools"]
-      STT["serenity-thesis-tracker<br/>PaiWork Thesis & Claim Ledger"]
-    end
-    subgraph SK["2. Study & Knowledge Systems"]
-      NCP["notion-course-pack-init<br/>8-Page Notion Learning Workspace"]
-      SVC["stanford-vibe-coding-course<br/>Stanford CS146S Study System"]
-    end
-    subgraph MU["3. Media & Decision Utilities"]
-      USF["ui-showreel-forge<br/>Chained-Keyframe UI Showreel Director"]
-      PMT["pick-movie-theater<br/>Evidence-Based Cinema & Format Picker"]
-    end
-    FIN["investment-ai-lab<br/>Canonical Financial AI Portfolio ->"]
+| Skill | When to Use It | Docs |
+| :--- | :--- | :--- |
+| **Creator Research Tracker** | You follow sharp thinkers on X, YouTube, podcasts, or newsletters — turn their recurring updates into clean Chinese/English digests and verifiable research leads instead of endless scrolling. | [`skills/creator-research-tracker/`](./skills/creator-research-tracker/) |
+| **Intuition Pumps** | Your thinking is stuck, an argument feels slippery, or an AI keeps looping on surface answers — pull the right thinking tool from Daniel Dennett's 77 intuition pumps and apply it directly. | [`skills/intuition-pumps/`](./skills/intuition-pumps/) |
+| **UI Showreel Forge** | Turning product screenshots into AI demo videos usually makes colors, angles, and layouts drift between shots — chain keyframes so every shot stays visually consistent for Kling/Omni. | [`skills/ui-showreel-forge/`](./skills/ui-showreel-forge/) |
+| **Notion Course Pack Init** | Asking AI to teach you a book or course breaks as soon as you open a new chat — turn any book, paper pack, or transcript into a structured 8-page Notion workspace that remembers your progress. | [`skills/notion-course-pack-init/`](./skills/notion-course-pack-init/) |
+| **Stanford Vibe Coding Course** | Self-studying Stanford CS146S (*The Modern Software Developer*) — get structured weekly walkthroughs, active-recall reviews, Obsidian notes, and real feedback on your assignments. | [`skills/stanford-vibe-coding-course/`](./skills/stanford-vibe-coding-course/) |
+| **Pick Movie Theater** | Want to know whether IMAX, Dolby Cinema, CINITY, or LED is actually worth the trip for a specific movie — checks the movie's real format, exact auditorium hardware, live showtimes, and best seat zone. | [`skills/pick-movie-theater/`](./skills/pick-movie-theater/) |
+| **Serenity Thesis Tracker** | Follow `@aleabitoreddit` (Serenity) inside PaiWork — extracts verifiable claims, company files, and supply-chain links into daily and weekly digests. | [`skills/serenity-thesis-tracker/`](./skills/serenity-thesis-tracker/) |
 
-    RT -. "Finance Workflows" .-> FIN
+## Quick Install
+
+Install any skill into Claude Code, Codex, Cursor, Kiro, or any `SKILL.md`-compatible agent:
+
+```bash
+# Install a single skill via skills.sh
+npx skills add AlphaMao1/AlphaMao_Skills --skill creator-research-tracker
+npx skills add AlphaMao1/AlphaMao_Skills --skill intuition-pumps
+npx skills add AlphaMao1/AlphaMao_Skills --skill ui-showreel-forge
+
+# Or clone and copy skills/<name> into your agent's skills directory
+git clone https://github.com/AlphaMao1/AlphaMao_Skills.git
 ```
 
 ---
 
-### 1. Active Skills (`skills/`)
+## Relocated Investment Skills
 
-| Skill | What It Solves | Deterministic / Anti-Hallucination Mechanism | Docs & Path |
-| :--- | :--- | :--- | :--- |
-| **Creator Research Tracker** | Converts recurring X/Twitter, YouTube, newsletter, and podcast updates into auditable incremental research leads | Blocks X UI auto-translations & search snippets; separates creator commentary from your `Current Model`; includes YouTube transcript fetch scripts | [`skills/creator-research-tracker/`](./skills/creator-research-tracker/) |
-| **Intuition Pumps** | Untangles stuck reasoning, straw-man arguments, and conceptual confusion using Daniel Dennett's 77 thinking tools | Problem-shape router recommends 1+4 tools first and loads individual tool cards on demand; outputs verifiable rewrites and counterexamples | [`skills/intuition-pumps/`](./skills/intuition-pumps/) |
-| **UI Showreel Forge** | Eliminates frame-to-frame visual drift when turning static UI screenshots into AI product demo videos | Chained-keyframe method (each frame grounds the next) with establish/effect pairs compiled into Kling/Omni director scripts | [`skills/ui-showreel-forge/`](./skills/ui-showreel-forge/) |
-| **Notion Course Pack Init** | Prevents book/course AI study sessions from losing state across chats | Full-source mapping into an 8-page Notion workspace with explicit read-back validation scripts & CI checks | [`skills/notion-course-pack-init/`](./skills/notion-course-pack-init/) |
-| **Stanford Vibe Coding Course** | Turns Stanford CS146S (*The Modern Software Developer*) into a persistent, trackable learning workflow | Curriculum router, spaced-review prompts, Obsidian Markdown / Canvas notes, and structured assignment review rubrics | [`skills/stanford-vibe-coding-course/`](./skills/stanford-vibe-coding-course/) |
-| **Pick Movie Theater** | Matches film release specs to actual auditorium hardware (IMAX / Dolby / CINITY / LED) and live showtimes | Four-object verification (film × venue × auditorium × showtime); zero login/CAPTCHA bypassing; unit-tested format helpers | [`skills/pick-movie-theater/`](./skills/pick-movie-theater/) |
-| **Serenity Thesis Tracker** | Structures recurring social thesis streams into verifiable claim ledgers and supply-chain logs (PaiWork edition) | Atomic claim extraction, persistent company files, and explicit host boundary (local host-agnostic version in `creator-research-tracker`) | [`skills/serenity-thesis-tracker/`](./skills/serenity-thesis-tracker/) |
+To avoid maintaining duplicate copies, four investment-research skills live in their own repositories (redirect stubs remain under `skills/` so older links don't break):
 
----
-
-### 2. Relocated Financial & Investment Research Skills
-
-To prevent dual-copy drift across repositories, four investment-research skills moved to dedicated financial repositories (backward-compatible redirect stubs remain here):
-
-| Skill | Canonical Repository | Local Stub |
+| Skill | Canonical Repository | Local Redirect |
 | :--- | :--- | :--- |
 | **Technology Mapping** | [AlphaMao1/AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping) *(60★)* | [`skills/technology-mapping/`](./skills/technology-mapping/) |
 | **Progressive Investment Research** | [AlphaMao1/progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research) *(10★)* | [`skills/progressive-investment-research/`](./skills/progressive-investment-research/) |
@@ -66,33 +53,42 @@ To prevent dual-copy drift across repositories, four investment-research skills 
 
 ---
 
-### Quick Install
+## For AI Agents & Developers
 
-```bash
-# Install any single skill via skills.sh CLI
-npx skills add AlphaMao1/AlphaMao_Skills --skill creator-research-tracker
-npx skills add AlphaMao1/AlphaMao_Skills --skill intuition-pumps
-npx skills add AlphaMao1/AlphaMao_Skills --skill ui-showreel-forge
+### Workflow Map
 
-# Or clone and copy skills/<name> into .claude/skills/ or .codex/skills/
-git clone https://github.com/AlphaMao1/AlphaMao_Skills.git
+```mermaid
+flowchart LR
+    subgraph RT["1. Information & Thinking"]
+      CRT["creator-research-tracker<br/>X / YouTube / Newsletter Intake"]
+      IP["intuition-pumps<br/>77 Dennett Thinking Tools"]
+      STT["serenity-thesis-tracker<br/>PaiWork Claim & Company Ledger"]
+    end
+    subgraph SK["2. Study & Knowledge Systems"]
+      NCP["notion-course-pack-init<br/>8-Page Notion Learning Workspace"]
+      SVC["stanford-vibe-coding-course<br/>Stanford CS146S Study System"]
+    end
+    subgraph MU["3. Media & Decision Utilities"]
+      USF["ui-showreel-forge<br/>Chained-Keyframe UI Showreel"]
+      PMT["pick-movie-theater<br/>Cinema, Auditorium & Seat Picker"]
+    end
+    FIN["investment-ai-lab<br/>Financial Research Tools ->"]
+
+    RT -. "Finance Workflows" .-> FIN
 ```
 
----
+### How These Skills Are Built
 
-### Comparison & FAQ
+- **Protocols, not one-liner prompts**: Each skill includes explicit scope boundaries, on-demand reference cards (progressive disclosure), and clear output contracts.
+- **Scripts handle mechanical work**: Fetching transcripts, verifying formats, validating Notion pages, and running tests happen in deterministic local scripts while the model focuses on synthesis and judgment.
+- **Open `SKILL.md` standard**: Works across Claude Code, OpenAI Codex, Cursor, Kiro, and any `SKILL.md` host.
 
-| Dimension | Generic Prompt Collections | AlphaMao Skills (`SKILL.md`) |
-| :--- | :--- | :--- |
-| **Structure** | Single static prompt snippets | Multi-stage protocols with schemas, reference cards, fixtures, and validation scripts |
-| **Determinism** | LLM guesses data, math, and state | Deterministic local scripts handle scraping/validation/scaffolding; LLM handles judgment |
-| **Portability** | Locked to one web chat UI | Open `SKILL.md` standard compatible with Claude Code, Codex, Antigravity, and Cursor |
+### FAQ
 
-**FAQ**
-- **Which AI coding agents support these skills?** Any host supporting the `SKILL.md` convention (Claude Code, OpenAI Codex, Antigravity, Cursor, and `npx skills`).
-- **Are these skills free and open source?** Yes — released under the [MIT License](LICENSE).
-- **Where are the fundamental equity research, DCF, and financial AI systems?** See the curated financial portfolio hub at [AlphaMao1/investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab).
+- **Which AI agents are supported?** Any agent supporting the open `SKILL.md` convention (Claude Code, OpenAI Codex, Cursor, Kiro, and `npx skills`).
+- **Are these free and open source?** Yes — released under the [MIT License](LICENSE).
+- **Where are the fundamental research, valuation, and modeling tools?** See [AlphaMao1/research-studio](https://github.com/AlphaMao1/research-studio) and [AlphaMao1/investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab).
 
 ---
 
-*More open-source agent workflows & financial research systems at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · Released under the [MIT License](LICENSE).*
+*More open-source tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · [MIT License](LICENSE).*

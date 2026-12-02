@@ -2,19 +2,19 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Initialize a book, university course, paper set, or transcript collection into a verifiable 8-page Notion learning workspace built for multi-session study.
+**Stop losing your place every time you open a new chat — turn any book, course, paper pack, or transcript collection into a structured Notion workspace built for multi-week study.**
 
-## Design Guardrails
+## Why This Exists
 
-- **Full Source Read Before Planning**: Reads and maps the complete source corpus before calibrating learner routes — never fabricating chapter outlines.
-- **8-Page Separation of Concerns**: Splits Course Home, Runtime Snapshot, Course Map, State & Profile, Sources & Coverage, Sessions, Notes Inbox, and Maintenance cleanly.
-- **Read-Back Verification Gate**: Re-reads created Notion pages and validates structural integrity before handing off daily teaching loops.
+Asking an AI to "teach me this book" works great for one evening — and falls apart on day three. Once you start a new chat, your progress, weak spots, and reading notes are scattered or forgotten, and the AI starts guessing what chapter you're on.
 
-## What It Does
+**Notion Course Pack Init** reads your full source material first and builds a clean, persistent 8-page learning workspace inside Notion so every future study session picks up right where you left off.
 
-- Bootstraps Notion connectivity and creates a reusable 8-page Course Pack workspace.
-- Tracks verified session progress, mastered concepts, and open review items persistently in Notion.
-- Includes validation helpers under `scripts/` and CI workflow verification.
+## What You Get
+
+- **A structured 8-page Notion workspace** — cleanly separates your Course Home, Course Map, Learning Profile & Progress, Sources, Study Sessions, and Notes Inbox.
+- **No made-up chapter outlines** — maps your actual book, papers, or transcripts before building your study plan.
+- **Verified before handoff** — checks that every created Notion page and relation actually exists and reads back cleanly before your first lesson begins.
 
 ## Quick Install
 
@@ -22,8 +22,18 @@ Initialize a book, university course, paper set, or transcript collection into a
 npx skills add AlphaMao1/AlphaMao_Skills --skill notion-course-pack-init
 ```
 
-Full execution rules and schemas live in [`SKILL.md`](./SKILL.md).
+Example prompt:
+
+> *"Turn these course PDFs and transcripts into a Notion Course Pack so we can study two sessions a week without losing track of what I've mastered."*
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More workflows at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE).*
+## For AI Agents & Developers
+
+- **8-Page Separation of Concerns**: Course Home, Runtime Snapshot, Course Map, State & Profile, Sources & Coverage, Sessions, Notes Inbox, and Maintenance.
+- **Read-Back Verification Gate**: Re-reads created Notion pages and validates structural integrity via helpers in `scripts/`.
+- **Full Protocol**: See [`SKILL.md`](./SKILL.md), `references/`, `assets/`, and `scripts/`.
+
+---
+
+*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE).*

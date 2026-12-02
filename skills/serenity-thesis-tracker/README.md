@@ -2,19 +2,21 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Structure Serenity (`@aleabitoreddit`) X posts into verifiable investment claims, supply-chain links, company files, and recurring daily/weekly reviews (PaiWork-adapted edition).
+**Turn Serenity (`@aleabitoreddit`) X threads inside PaiWork into structured company files, verifiable claims, supply-chain links, and recurring daily/weekly digests.**
 
-## Design Guardrails
+> **Not using PaiWork?** Use the local, host-agnostic version **[`creator-research-tracker`](../creator-research-tracker/)** instead — it works in Claude Code, Codex, Cursor, and Kiro for any creator across X, YouTube, podcasts, and newsletters.
 
-- **Claim-Level Auditability**: Breaks social threads into atomic claims, tickers, and supply-chain hypotheses rather than copying raw commentary.
-- **Clear Host Boundary**: Built specifically for PaiWork's workspace tools and data feeds; for a host-agnostic local version, see [`creator-research-tracker`](../creator-research-tracker/).
-- **Continuous Backlog**: Maintains persistent company dossiers and open verification queues across days and weeks.
+## Why This Exists
 
-## What It Does
+Serenity's threads pack dense semiconductor, AI infrastructure, and supply-chain observations into fast-moving X posts. Reading them casually in a feed makes it almost impossible to remember how a specific supply-chain thesis evolved over months or which claims were actually verified later.
 
-- Collects and categorizes Serenity's posts into daily intake and weekly synthesis reports.
-- Maps company mentions, supply-chain dependencies, and thesis shifts into structured markdown ledgers.
-- Supports scheduled recurring intake inside PaiWork environments.
+**Serenity Thesis Tracker** is built specifically for PaiWork's scheduled workspace tools so every post is broken into checkable claims and filed under the companies and supply-chain links they affect.
+
+## What You Get
+
+- **Daily & weekly structured digests** summarizing new posts without losing original context.
+- **Persistent company & supply-chain ledgers** — tracks tickers, dependencies, and how views shift over time.
+- **An open verification backlog** — turns social claims into concrete items to verify against filings and channel checks.
 
 ## Quick Install
 
@@ -22,8 +24,14 @@ Structure Serenity (`@aleabitoreddit`) X posts into verifiable investment claims
 npx skills add AlphaMao1/AlphaMao_Skills --skill serenity-thesis-tracker
 ```
 
-Full execution rules and schemas live in [`SKILL.md`](./SKILL.md).
+---
+
+## For AI Agents & Developers
+
+- **Host Scope**: Tailored to PaiWork workspace tools and scheduled feeds; for host-agnostic local workflows, use [`creator-research-tracker`](../creator-research-tracker/).
+- **Claim-Level Extraction**: Splits raw threads into atomic verifiable claims, company mentions, and open verification queues.
+- **Full Protocol**: See [`SKILL.md`](./SKILL.md), `references/`, `assets/`, and `scripts/`.
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More workflows at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE).*
+*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE).*

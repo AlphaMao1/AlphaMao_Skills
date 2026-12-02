@@ -2,57 +2,36 @@
 
 [English](README.md) | **简体中文**
 
-把 Serenity 的 X 帖子整理成可持续追踪的投资研究资产。
+**在 PaiWork 环境下长期追踪 Serenity（`@aleabitoreddit`）的 X 推文——把高密度半导体与 AI 供应链讨论沉淀成公司档案、可核验论点与日/周报。**
 
-高质量信息源的问题不是“有没有看到”，而是看完以后有没有沉淀。这个 Skill 用来把 Serenity 的 X 帖子转成结构化研究状态：thesis、claim、ticker、公司文件、供应链关系、日报、周报和后续研究 backlog。
+> **不在 PaiWork 里使用？** 请直接使用不绑定宿主的本地通用版 **[`creator-research-tracker`](../creator-research-tracker/README.zh-CN.md)**，支持在 Claude Code、Codex、Cursor、Kiro 中追踪任意 X / YouTube / 播客 / Newsletter 博主。
 
-## 适合
+## 为什么做这个 Skill
 
-- 跟踪 Serenity / @aleabitoreddit 的投资观点
-- 把 X 帖子转成可验证的研究线索
-- 维护公司级 research file 和 supply-chain map
-- 生成日度 intake、周度 review 和后续研究任务
+Serenity 的推文里包含大量半导体、算力与供应链一线观察，但直接刷 X 很容易看过就忘——过两个月既想不起他之前对某家公司的核心论点，也分不清哪些判断后来被财报印证或推翻。
 
-## 它会做什么
+**Serenity Thesis Tracker** 面向 PaiWork 定时工作流，把每天的推文拆成可核验的论点条目，自动归档到对应公司与供应链关系文件中。
 
-- 抓取或整理 Serenity 帖子
-- 识别 ticker、公司、供应链关系和投资 thesis
-- 把观点拆成可验证 claim
-- 更新公司文件和研究 backlog
-- 输出 daily / weekly research report
+## 你会得到什么
 
-## 当前版本说明
+- **结构化日/周报**——提炼核心增量观点，保留原帖语境。
+- **持续累积的公司与供应链档案**——追踪标的、上下游依赖与观点变化轨迹。
+- **待核验清单**——把社交平台上的观点转化为可对照财报和调研逐条查证的任务。
 
-这一版是 **PaiWork 适配版**。它默认使用 PaiWork 的研究工作区、analyst/report 工具、市场数据、搜索能力和研究数据源来完成抓取后的分类、验证、公司文件更新与报告生成。
+## 快速安装
 
-如果你在其他 Agent 环境中安装，建议安装后先让 Agent 检查本地可用工具、数据源、浏览器登录态和工作区结构，再把 `SKILL.md` 中的 PaiWork 相关步骤适配为你的本地流程。也可以先收藏这个 Skill，等待后续通用版本更新。
-
-如果你在 **PaiWork** 上使用，建议安装后直接让 Agent 根据这个 Skill 创建自动化任务，例如定时抓取 Serenity 最新内容、生成每日 intake、更新 thesis / claim / company files，并把日报或周报写入指定研究工作区。这样它就不是一次性整理工具，而是一个持续运行的研究跟踪流程。
-
-## 怎么触发
-
-```text
-整理 Serenity 今天的推文
-生成 Serenity daily report
-把这条 tweet 变成 thesis tracker
-更新公司研究文件
+```bash
+npx skills add AlphaMao1/AlphaMao_Skills --skill serenity-thesis-tracker
 ```
-
-## 安装
-
-```text
-帮我安装这个 skill：https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/serenity-thesis-tracker
-安装后先检查我的本地环境，把 PaiWork 相关工具和数据源适配成可用流程
-如果我在 PaiWork 上使用，请基于这个 skill 创建 Serenity 跟踪自动化任务
-```
-
-## 文件
-
-- [SKILL.md](./SKILL.md)
-- [references/](./references/)
-- [scripts/](./scripts/)
-- [assets/](./assets/)
 
 ---
 
-*隶属 [AlphaMao_Skills](../../README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1)*
+## For AI Agents & Developers
+
+- **宿主边界**：专用于 PaiWork 环境及定时任务；通用本地版见 [`creator-research-tracker`](../creator-research-tracker/README.zh-CN.md)。
+- **原子化论点拆解**：将长推文拆为可核验 Claim、标的映射与持续追踪队列。
+- **完整协议**：详见 [`SKILL.md`](./SKILL.md) 及 `references/`、`assets/`、`scripts/` 目录。
+
+---
+
+*隶属 [AlphaMao_Skills](../../README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE)。*

@@ -1,47 +1,38 @@
-# Stanford Vibe Coding Course
+# Stanford Vibe Coding Course (CS146S)
 
 [English](README.md) | **简体中文**
 
-把 Stanford CS146S / The Modern Software Developer 课程变成可跟踪的学习系统。
+**把斯坦福 CS146S（*The Modern Software Developer*）真正学完，而不只是收藏吃灰——按周推进学习路线、主动回忆复习、沉淀 Obsidian 笔记，并获得结构化作业点评。**
 
-看课程最容易的问题是：当时听懂了，过几天就散了。这个 Skill 把课程材料、笔记、复习、作业和进度追踪组织成一个学习工作流，让 Agent 作为学习教练陪你推进。
+## 为什么做这个 Skill
 
-## 适合
+斯坦福 CS146S 是目前系统学习 AI 辅助软件开发最值得跟的公开课之一，但自己一个人刷公开课往往第三周就断更：纯看课件容易“看懂了但没记住”，而把作业直接丢给 AI 又只会换来一份直接抄完的代码，根本不知道自己哪里没掌握。
 
-- 学习 Stanford CS146S / vibe coding / AI-assisted software development
-- 用 Obsidian 管理课程笔记和复习
-- 让 Agent 帮你解释概念、安排进度、检查作业
-- 把课程学习变成可持续输出的系统
+**Stanford Vibe Coding Course** 把整门课做成了可持续追踪的自学私教：按周记住你的进度、用具体例子把核心概念讲透、把知识点沉淀进 Obsidian 笔记，并按课程目标给你认真的作业批改。
 
-## 它会做什么
+## 你会得到什么
 
-- 读取课程材料和翻译内容
-- 创建结构化学习笔记
-- 解释关键概念和技术背景
-- 跟踪学习进度
-- 安排主动回忆和间隔复习
-- 辅助完成作业和复盘
+- **清晰的按周学习导航**——随时衔接 CS146S 每一周的主题与资料，附带中文学习参考译文。
+- **主动回忆与 Obsidian 知识沉淀**——配合间隔复习提问，输出干净的 Markdown 笔记与 JSON Canvas 概念图。
+- **真正有帮助的作业点评**——对照课程要求指出你的实现亮点与薄弱环节，而不是直接甩一份标准答案。
 
-## 怎么触发
+## 快速安装
 
-```text
-开始学习 CS146S
-继续 Stanford vibe coding 课程
-解释这一周课程
-帮我复习这节课
-检查我的课程作业
+```bash
+npx skills add AlphaMao1/AlphaMao_Skills --skill stanford-vibe-coding-course
 ```
 
-## 安装
+使用示例：
 
-```text
-帮我安装这个 skill：https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/stanford-vibe-coding-course
-```
-
-## 文件
-
-- [SKILL.md](./SKILL.md)
+> *“带我开始学斯坦福 CS146S 第二周的内容：先串讲核心概念，再用几个问题检验我有没有真懂，最后整理成 Obsidian 笔记。”*
 
 ---
 
-*隶属 [AlphaMao_Skills](../../README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1)*
+## For AI Agents & Developers
+
+- **学习工作流结构**：包含按周课程路由、主动回忆提问、Obsidian Markdown / JSON Canvas 模板（`templates/`）、中文参考材料（`translations/`）与作业评审标准（`references/`）。
+- **完整协议**：详见 [`SKILL.md`](./SKILL.md) 及 `references/`、`templates/`、`translations/` 目录。
+
+---
+
+*隶属 [AlphaMao_Skills](../../README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE)。*
