@@ -44,12 +44,6 @@
 如果我在 PaiWork 上使用，请基于这个 skill 创建 Serenity 跟踪自动化任务
 ```
 
-## 小红书讲解
-
-把 Serenity 的 X 变成可持续追踪的研究
-
-<http://xhslink.com/o/4y5hTyS0hnf>
-
 ## 文件
 
 - [SKILL.md](./SKILL.md)

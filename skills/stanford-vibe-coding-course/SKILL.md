@@ -1,7 +1,7 @@
 ---
 name: stanford-vibe-coding-course
 version: 1.1.0
-description: 斯坦福 CS146S "The Modern Software Developer" AI开发课程学习系统。Use when: 用户提到 cs146s, stanford课程, vibe coding, AI开发学习, 或"开始学习"。
+description: "Structured study system and assignment tracker for Stanford CS146S (The Modern Software Developer). 斯坦福 CS146S \"The Modern Software Developer\" AI开发课程学习系统。Use when: 用户提到 cs146s, stanford课程, vibe coding, AI开发学习, 或\"开始学习\"。"
 triggers:
   - keywords: [cs146s, stanford, 斯坦福, vibe coding, AI开发, 学习进度, 做作业, 评价作业, 解释]
   - intent_patterns: [学习.*周, 开始.*学习, 我的进度, 下一步, 读, 做作业, 评价作业, 解释.*]

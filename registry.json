@@ -3,27 +3,21 @@
     "name": "progressive-investment-research",
     "display_name": "Progressive Investment Research",
     "path": "skills/progressive-investment-research",
-    "skill_md": "skills/progressive-investment-research/SKILL.md",
-    "xiaohongshu_title": "我用Skill 搭了个持续更新的投研工作区",
-    "xiaohongshu_url": "http://xhslink.com/o/4GUbrB6dvLr",
-    "status": "public"
+    "status": "moved",
+    "canonical_url": "https://github.com/AlphaMao1/progressive-investment-research"
   },
   {
     "name": "technology-mapping",
     "display_name": "Technology Mapping",
     "path": "skills/technology-mapping",
-    "skill_md": "skills/technology-mapping/SKILL.md",
-    "xiaohongshu_title": "一个Skill搞定硬科技投资中的技术mapping",
-    "xiaohongshu_url": "http://xhslink.com/o/9vGoxXSqLrS",
-    "status": "public"
+    "status": "moved",
+    "canonical_url": "https://github.com/AlphaMao1/AlphaMao-technology-mapping"
   },
   {
     "name": "serenity-thesis-tracker",
     "display_name": "Serenity Thesis Tracker",
     "path": "skills/serenity-thesis-tracker",
     "skill_md": "skills/serenity-thesis-tracker/SKILL.md",
-    "xiaohongshu_title": "把 Serenity 的 X 变成可持续追踪的研究",
-    "xiaohongshu_url": "http://xhslink.com/o/4y5hTyS0hnf",
     "status": "public"
   },
   {
@@ -31,8 +25,6 @@
     "display_name": "Creator Research Tracker",
     "path": "skills/creator-research-tracker",
     "skill_md": "skills/creator-research-tracker/SKILL.md",
-    "xiaohongshu_title": "把 X 博主的每日更新接进自己的投研工作区",
-    "xiaohongshu_url": "http://xhslink.com/o/7cunSYmYq2d",
     "status": "public"
   },
   {
@@ -40,26 +32,20 @@
     "display_name": "UI Showreel Forge",
     "path": "skills/ui-showreel-forge",
     "skill_md": "skills/ui-showreel-forge/SKILL.md",
-    "xiaohongshu_title": "运镜乱飘?一个Skill搞定UI演示动画",
-    "xiaohongshu_url": "http://xhslink.com/o/7LmFimZYx8m",
     "status": "public"
   },
   {
     "name": "market-sizing",
     "display_name": "Market Sizing",
     "path": "skills/market-sizing",
-    "skill_md": "skills/market-sizing/SKILL.md",
-    "xiaohongshu_title": "一个 Skill 搞定 Market Sizing 开源了我的market",
-    "xiaohongshu_url": "http://xhslink.com/o/9zGJ009rm21",
-    "status": "public"
+    "status": "moved",
+    "canonical_url": "https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing"
   },
   {
     "name": "intuition-pumps",
     "display_name": "直觉泵",
     "path": "skills/intuition-pumps",
     "skill_md": "skills/intuition-pumps/SKILL.md",
-    "xiaohongshu_title": "把《直觉泵》的77个思考工具变成一个 skill",
-    "xiaohongshu_url": "http://xhslink.com/o/5LGsU9I2FoV",
     "status": "public"
   },
   {
@@ -67,8 +53,6 @@
     "display_name": "Stanford Vibe Coding Course",
     "path": "skills/stanford-vibe-coding-course",
     "skill_md": "skills/stanford-vibe-coding-course/SKILL.md",
-    "xiaohongshu_title": "斯坦福Vibe Coding课程学习系统开源 之前分享过我用",
-    "xiaohongshu_url": "http://xhslink.com/o/1qmfBbWYKku",
     "status": "public"
   },
   {
@@ -76,26 +60,20 @@
     "display_name": "Notion Course Pack Init",
     "path": "skills/notion-course-pack-init",
     "skill_md": "skills/notion-course-pack-init/SKILL.md",
-    "xiaohongshu_title": "怎么用 AI 快速读懂一本书",
-    "xiaohongshu_url": "http://xhslink.com/o/AAYwJyc1roT",
     "status": "public"
   },
   {
     "name": "position-thesis-monitor",
     "display_name": "Position Thesis Monitor · Jev",
     "path": "skills/position-thesis-monitor",
-    "skill_md": "skills/position-thesis-monitor/SKILL.md",
-    "xiaohongshu_title": "我把 Jev 接进了持仓监控 Skill",
-    "xiaohongshu_url": "https://xhslink.cn/o/1TlpO5emmFE",
-    "status": "public"
+    "status": "moved",
+    "canonical_url": "https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/position-thesis-monitor"
   },
   {
     "name": "pick-movie-theater",
     "display_name": "Pick Movie Theater",
     "path": "skills/pick-movie-theater",
     "skill_md": "skills/pick-movie-theater/SKILL.md",
-    "xiaohongshu_title": "《蜘蛛侠》《奥德赛》看什么厅？一个 Skill 帮你选影院和座位",
-    "xiaohongshu_url": "",
     "status": "public"
   }
 ]

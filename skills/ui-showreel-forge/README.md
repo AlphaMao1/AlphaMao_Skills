@@ -33,12 +33,6 @@ UI 演示动画最常见的问题不是“不会生成图”，而是每一帧�
 帮我安装这个 skill：https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/ui-showreel-forge
 ```
 
-## 小红书讲解
-
-运镜乱飘？一个 Skill 搞定 UI 演示动画
-
-<http://xhslink.com/o/7LmFimZYx8m>
-
 ## 文件
 
 - [SKILL.md](./SKILL.md)

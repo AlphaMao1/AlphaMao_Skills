@@ -36,12 +36,6 @@
 帮我安装这个 skill：https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/stanford-vibe-coding-course
 ```
 
-## 小红书讲解
-
-斯坦福 Vibe Coding 课程学习系统开源
-
-<http://xhslink.com/o/1qmfBbWYKku>
-
 ## 文件
 
 - [SKILL.md](./SKILL.md)

@@ -117,12 +117,6 @@ python scripts/route_research_updates.py --dossier D:\research\creator-serenity 
 python scripts/validate_contract.py
 ```
 
-## 小红书讲解
-
-把 X 博主的每日更新接进自己的投研工作区
-
-<http://xhslink.com/o/7cunSYmYq2d>
-
 ## 文件
 
 - [SKILL.md](./SKILL.md)

@@ -1,6 +1,6 @@
 ---
 name: pick-movie-theater
-description: 按影片版本、用户位置、具体影厅能力、当前场次与证据，推荐值得去的影院、具体影厅和选座区域。用于用户询问一部电影应该看什么厅、IMAX／杜比／CINITY／CGS／ScreenX／4DX／LED 等格式怎么选、附近或全城最佳影院、某场次是否匹配影片版本，以及有无选座截图时坐哪里。
+description: "Recommend the best cinema, auditorium format (IMAX/Dolby/CINITY/LED), and seat zone from live showtimes and format evidence. 按影片版本、用户位置、具体影厅能力、当前场次与证据，推荐值得去的影院、具体影厅和选座区域。用于用户询问一部电影应该看什么厅、IMAX／杜比／CINITY／CGS／ScreenX／4DX／LED 等格式怎么选、附近或全城最佳影院、某场次是否匹配影片版本，以及有无选座截图时坐哪里。"
 ---
 
 # 选影院、影厅与座位

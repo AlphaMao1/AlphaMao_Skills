@@ -177,7 +177,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, required=True, help="raw 字幕、文本和 manifest 输出目录。")
     parser.add_argument("--lang", default="en.*", help="yt-dlp 字幕语言选择器，如 en.*、zh-Hans。")
     parser.add_argument("--cookies-from-browser", help="给 yt-dlp 使用的浏览器 cookies，如 firefox 或 chrome。")
-    parser.add_argument("--proxy", help="代理 URL，如 http://127.0.0.1:7890。")
+    parser.add_argument("--proxy", help="代理 URL，如 http://127.0.0.1:<port>。")
     return parser.parse_args()
 
 

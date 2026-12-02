@@ -1,7 +1,7 @@
 ---
 name: ui-showreel-forge
 version: 0.1.0
-description: "将 UI 设计稿转化为风格一致的 showreel 垫图序列与可直接用于可灵/Kling、Omni 等图生视频模型的导演脚本工作流。手工触发：/ui-showreel-forge。"
+description: "Transform UI screenshots into style-consistent chained keyframes and director scripts for AI image-to-video showreels. 将 UI 设计稿转化为风格一致的 showreel 垫图序列与可直接用于可灵/Kling、Omni 等图生视频模型的导演脚本工作流。手工触发：/ui-showreel-forge。"
 license: MIT
 ---
 
