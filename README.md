@@ -40,16 +40,16 @@ git clone https://github.com/AlphaMao1/AlphaMao_Skills.git
 
 ---
 
-## Relocated Investment Skills
+## Investment & Research Skills (Source Hosted Separately)
 
-To avoid maintaining duplicate copies, four investment-research skills live in their own repositories (redirect stubs remain under `skills/` so older links don't break):
+To keep code in a single canonical repository without duplicate scripts, four investment skills maintain their source code in dedicated repositories — each folder below still includes a full overview and direct one-line install instructions:
 
-| Skill | Canonical Repository | Local Redirect |
+| Skill | Overview & Install | Canonical Source |
 | :--- | :--- | :--- |
-| **Technology Mapping** | [AlphaMao1/AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping) *(60★)* | [`skills/technology-mapping/`](./skills/technology-mapping/) |
-| **Progressive Investment Research** | [AlphaMao1/progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research) *(10★)* | [`skills/progressive-investment-research/`](./skills/progressive-investment-research/) |
-| **Market Sizing** | [investment-ai-lab/modules/market-sizing](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing) | [`skills/market-sizing/`](./skills/market-sizing/) |
-| **Position Thesis Monitor** | [investment-ai-lab/modules/position-thesis-monitor](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/position-thesis-monitor) | [`skills/position-thesis-monitor/`](./skills/position-thesis-monitor/) |
+| **Technology Mapping** | [`skills/technology-mapping/`](./skills/technology-mapping/) | [AlphaMao1/AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping) *(60★)* |
+| **Progressive Investment Research** | [`skills/progressive-investment-research/`](./skills/progressive-investment-research/) | [AlphaMao1/progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research) *(10★)* |
+| **Market Sizing** | [`skills/market-sizing/`](./skills/market-sizing/) | [investment-ai-lab/modules/market-sizing](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing) |
+| **Position Thesis Monitor** | [`skills/position-thesis-monitor/`](./skills/position-thesis-monitor/) | [investment-ai-lab/modules/position-thesis-monitor](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/position-thesis-monitor) |
 
 ---
 

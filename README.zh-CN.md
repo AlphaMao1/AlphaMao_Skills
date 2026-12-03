@@ -40,16 +40,16 @@ git clone https://github.com/AlphaMao1/AlphaMao_Skills.git
 
 ---
 
-## 已迁至金融体系的 Skills
+## 金融投研类 Skills（独立维护源码）
 
-为避免同一技能多份维护导致版本漂移，4 个投研类 Skill 已迁至独立仓库或 `investment-ai-lab`（本仓保留跳转页以防旧链接失效）：
+为避免同一技能多仓拷贝代码导致漂移，以下 4 个投研 Skill 的源码统一维护在独立仓或 `investment-ai-lab`；但本仓对应目录均保留**完整介绍与一键安装命令**，点进去即可直接了解并安装：
 
-| Skill | 唯一公开主源 | 本仓跳转页 |
+| Skill | 完整介绍与安装 | 源码主仓 |
 | :--- | :--- | :--- |
-| **Technology Mapping** | [AlphaMao1/AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md) *(60★)* | [`skills/technology-mapping/`](./skills/technology-mapping/) |
-| **Progressive Investment Research** | [AlphaMao1/progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md) *(10★)* | [`skills/progressive-investment-research/`](./skills/progressive-investment-research/) |
-| **Market Sizing** | [investment-ai-lab/modules/market-sizing](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing) | [`skills/market-sizing/`](./skills/market-sizing/) |
-| **Position Thesis Monitor** | [investment-ai-lab/modules/position-thesis-monitor](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/position-thesis-monitor) | [`skills/position-thesis-monitor/`](./skills/position-thesis-monitor/) |
+| **Technology Mapping** | [`skills/technology-mapping/`](./skills/technology-mapping/README.zh-CN.md) | [AlphaMao1/AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md) *(60★)* |
+| **Progressive Investment Research** | [`skills/progressive-investment-research/`](./skills/progressive-investment-research/README.zh-CN.md) | [AlphaMao1/progressive-investment-research](https://github.com/AlphaMao1/progressive-investment-research/blob/main/README.zh-CN.md) *(10★)* |
+| **Market Sizing** | [`skills/market-sizing/`](./skills/market-sizing/README.zh-CN.md) | [investment-ai-lab/modules/market-sizing](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/market-sizing) |
+| **Position Thesis Monitor** | [`skills/position-thesis-monitor/`](./skills/position-thesis-monitor/README.zh-CN.md) | [investment-ai-lab/modules/position-thesis-monitor](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/position-thesis-monitor) |
 
 ---
 
