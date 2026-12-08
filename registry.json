@@ -75,5 +75,12 @@
     "path": "skills/pick-movie-theater",
     "skill_md": "skills/pick-movie-theater/SKILL.md",
     "status": "public"
+  },
+  {
+    "name": "contract-state-machine",
+    "display_name": "Contract State Machine",
+    "path": "skills/contract-state-machine",
+    "skill_md": "skills/contract-state-machine/SKILL.md",
+    "status": "public"
   }
 ]

@@ -6,7 +6,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Ready-to-use AI agent skills built from real everyday workflows — track creators without drowning in feeds, untangle stuck thinking, actually finish books and courses with AI, produce consistent UI demo videos, and pick the right movie theater.**
+**Ready-to-use AI agent skills built from real everyday workflows — audit complex contracts as executable state machines, track creators without drowning in feeds, untangle stuck thinking, actually finish books and courses with AI, produce consistent UI demo videos, and pick the right movie theater.**
 
 > Looking for fundamental investment research tools? Check out **[research-studio](https://github.com/AlphaMao1/research-studio)** ([Live Demo](https://research-studio-856206696998.us-central1.run.app)), **[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)**, and the full hub at **[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab)**.
 
@@ -16,6 +16,7 @@
 
 | Skill | When to Use It | Docs |
 | :--- | :--- | :--- |
+| **Contract State Machine** | A complex M&A, investment SPA/SHA, or escrow contract has been revised across rounds until human intuition can no longer simulate every event order — clean Word redlines, run deterministic Python state-machine verification to expose deadlocks and counterparty lock-in traps, and regression-test your redline fixes (includes worked Elon Musk × Twitter $44B case study). | [`skills/contract-state-machine/`](./skills/contract-state-machine/) |
 | **Creator Research Tracker** | You follow sharp thinkers on X, YouTube, podcasts, or newsletters — turn their recurring updates into clean Chinese/English digests and verifiable research leads instead of endless scrolling. | [`skills/creator-research-tracker/`](./skills/creator-research-tracker/) |
 | **Intuition Pumps** | Your thinking is stuck, an argument feels slippery, or an AI keeps looping on surface answers — pull the right thinking tool from Daniel Dennett's 77 intuition pumps and apply it directly. | [`skills/intuition-pumps/`](./skills/intuition-pumps/) |
 | **UI Showreel Forge** | Turning product screenshots into AI demo videos usually makes colors, angles, and layouts drift between shots — chain keyframes so every shot stays visually consistent for Kling/Omni. | [`skills/ui-showreel-forge/`](./skills/ui-showreel-forge/) |
@@ -30,6 +31,7 @@ Install any skill into Claude Code, Codex, Cursor, Kiro, or any `SKILL.md`-compa
 
 ```bash
 # Install a single skill via skills.sh
+npx skills add AlphaMao1/AlphaMao_Skills --skill contract-state-machine
 npx skills add AlphaMao1/AlphaMao_Skills --skill creator-research-tracker
 npx skills add AlphaMao1/AlphaMao_Skills --skill intuition-pumps
 npx skills add AlphaMao1/AlphaMao_Skills --skill ui-showreel-forge
@@ -69,6 +71,7 @@ flowchart LR
       SVC["stanford-vibe-coding-course<br/>Stanford CS146S Study System"]
     end
     subgraph MU["3. Media & Decision Utilities"]
+      CSM["contract-state-machine<br/>Formal Contract Deadlock & Lock-In Audit"]
       USF["ui-showreel-forge<br/>Chained-Keyframe UI Showreel"]
       PMT["pick-movie-theater<br/>Cinema, Auditorium & Seat Picker"]
     end

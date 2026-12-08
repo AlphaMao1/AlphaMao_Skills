@@ -6,7 +6,7 @@
 
 [English](README.md) | **简体中文**
 
-**从真实日常工作流里长出来的开源 AI Agent Skills——持续追踪优质博主不漏信号、用直觉泵拆解卡壳难题、把一本书/一门课变成不会断片的持久学习空间、把静态 UI 截图做成画风统一的演示视频，甚至帮你挑对电影院和影厅。**
+**从真实日常工作流里长出来的开源 AI Agent Skills——把复杂合同拆成状态机穷举死锁与锁死区、持续追踪优质博主不漏信号、用直觉泵拆解卡壳难题、把一本书/一门课变成不会断片的持久学习空间、把静态 UI 截图做成画风统一的演示视频，甚至帮你挑对电影院和影厅。**
 
 > 找基本面投研与建模工具？请直接看 **[research-studio](https://github.com/AlphaMao1/research-studio/blob/main/README.zh-CN.md)**（[在线沙箱](https://research-studio-856206696998.us-central1.run.app)）、**[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md)**，以及金融总入口 **[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md)**。
 
@@ -16,6 +16,7 @@
 
 | Skill | 什么时候用它 | 文档与目录 |
 | :--- | :--- | :--- |
+| **Contract State Machine（复杂合同状态机审查）** | 并购、投融资 SPA/SHA、分期打款与共管回购协议来回改了几轮，靠人脑已经模拟不完所有路径——自动清洗 Word 修订痕与批注，用零依赖 Python 状态机穷举全路径、标出断链死胡同与对手锁死区，并把改稿补丁写回代码回归验证（内置马斯克 440 亿美元收购推特可复现盲测案例）。 | [`skills/contract-state-machine/`](./skills/contract-state-machine/README.zh-CN.md) |
 | **Creator Research Tracker** | 你在 X、YouTube、播客或 Newsletter 上长期关注几位硬核博主——把他们的持续更新自动整理成中文追踪报告与待核验研究线索，告别刷信息流。 | [`skills/creator-research-tracker/`](./skills/creator-research-tracker/README.zh-CN.md) |
 | **Intuition Pumps（直觉泵）** | 思考卡壳、被似是而非的论证绕晕，或 AI 一直在浅层打转——从丹尼特《直觉泵》77 个思考工具里匹配最对症的工具直接破局。 | [`skills/intuition-pumps/`](./skills/intuition-pumps/README.zh-CN.md) |
 | **UI Showreel Forge** | 用静态 UI 截图让 AI 生成产品宣传片时，画面经常切一镜就变色变形——通过链式垫图锁定视觉一致性，输出可直接喂给可灵/Omni 的导演脚本。 | [`skills/ui-showreel-forge/`](./skills/ui-showreel-forge/README.zh-CN.md) |
@@ -30,6 +31,7 @@
 
 ```bash
 # 通过 skills.sh 一键安装单个 Skill
+npx skills add AlphaMao1/AlphaMao_Skills --skill contract-state-machine
 npx skills add AlphaMao1/AlphaMao_Skills --skill creator-research-tracker
 npx skills add AlphaMao1/AlphaMao_Skills --skill intuition-pumps
 npx skills add AlphaMao1/AlphaMao_Skills --skill ui-showreel-forge
@@ -68,7 +70,8 @@ flowchart LR
       NCP["notion-course-pack-init<br/>8 页 Notion 持久学习区"]
       SVC["stanford-vibe-coding-course<br/>Stanford CS146S 学习系统"]
     end
-    subgraph MU["3. 视觉生产与生活决策"]
+    subgraph MU["3. 视觉生产与决策审查工具"]
+      CSM["contract-state-machine<br/>复杂合同状态机死锁与锁死审查"]
       USF["ui-showreel-forge<br/>链式垫图 UI 演示视频"]
       PMT["pick-movie-theater<br/>影院、影厅与选座决策"]
     end

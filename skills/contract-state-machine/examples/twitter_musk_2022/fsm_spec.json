@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "title": "Twitter - Musk Agreement and Plan of Merger (2022-04-25)",
+    "perspective": "Buyer (Elon Musk / X Holdings I, Inc.)",
+    "adversary": "Seller (Twitter, Inc.)",
+    "outcome_field": "outcome",
+    "active_outcome": "ACTIVE"
+  },
+  "initial_state": {
+    "phase": "SIGNED",
+    "competing": "NONE",
+    "vote": "PENDING",
+    "reg": "PENDING",
+    "seller_status": "CLEAN",
+    "buyer_status": "CLEAN",
+    "tesla_ltv": "OK",
+    "debt": "READY",
+    "buyer_willing": true,
+    "clock": "PRE_OCT24",
+    "outcome": "ACTIVE"
+  },
+  "bad_outcomes": [
+    "BUYER_FORCED_44B",
+    "MUTUAL_BREACH_LIMBO",
+    "SPLIT_FORUM_STALL"
+  ],
+  "outcome_labels": {
+    "CLOSED_44B_NORMAL": "Normal closing at $44B ($54.20/share)",
+    "SELLER_PAYS_1B_COMPETING": "Competing superior bid / board switch -> Seller pays $1B fee",
+    "CLEAN_EXIT_0": "Lawful fee-free exit ($0: vote fail / final injunction / seller breach)",
+    "VOTE_FAIL_NO_TAIL_FEE_0": "Competing bid spoils vote but fails 12m/50% tail threshold ($0 to Buyer)",
+    "BUYER_WALK_1B_SELLER_CHOICE": "Seller voluntarily elects $1B reverse fee instead of forcing close",
+    "BUYER_WALK_1B_BANK_COLLAPSE": "No-fault bank collapse -> specific performance unavailable, $1B cap",
+    "BUYER_FORCED_44B": "Buyer forced to close $44B deal via specific performance",
+    "MUTUAL_BREACH_LIMBO": "Mutual-breach limbo (neither closing nor unilateral termination available)",
+    "SPLIT_FORUM_STALL": "Delaware vs New York split-forum litigation stall"
+  },
+  "transitions": [
+    {
+      "id": "R01",
+      "clause": "Sec 6.5",
+      "label": "No competing acquisition proposal before stockholder vote",
+      "actor": "external",
+      "when": { "phase": "SIGNED" },
+      "set": { "phase": "COMPETING_AND_VOTE", "competing": "NONE" }
+    },
+    {
+      "id": "R02",
+      "clause": "Sec 6.5 / 8.1(c)(ii) / 8.1(d)(ii)",
+      "label": "Seller board switches to superior competing proposal and pays $1B fee",
+      "actor": "adversary",
+      "when": { "phase": "SIGNED" },
+      "set": {
+        "phase": "TERMINAL",
+        "competing": "SUPERIOR_SWITCH",
+        "outcome": "SELLER_PAYS_1B_COMPETING"
+      }
+    },
+    {
+      "id": "R03",
+      "clause": "Sec 6.5 / 8.3(a)(i)",
+      "label": "Public competing proposal announced prior to stockholder vote",
+      "actor": "external",
+      "when": { "phase": "SIGNED" },
+      "set": { "phase": "COMPETING_AND_VOTE", "competing": "ANNOUNCED_PENDING" }
+    },
+    {
+      "id": "R04",
+      "clause": "Sec 7.1(a)",
+      "label": "Seller stockholders approve the merger",
+      "actor": "external",
+      "when": { "phase": "COMPETING_AND_VOTE" },
+      "set": { "phase": "REGULATORY", "vote": "PASSED" }
+    },
+    {
+      "id": "R05",
+      "clause": "Sec 8.1(b)(iii) + 8.3(a)(i)",
+      "label": "Vote fails after public competing bid and >=50% deal closes within 12 months ($1B tail fee)",
+      "actor": "external",
+      "when": { "phase": "COMPETING_AND_VOTE", "competing": "ANNOUNCED_PENDING" },
+      "set": { "phase": "TERMINAL", "vote": "FAILED", "outcome": "SELLER_PAYS_1B_COMPETING" }
+    },
+    {
+      "id": "R06",
+      "clause": "Sec 8.1(b)(iii) + 8.3(a)(i) + 8.6",
+      "label": "Vote fails after public competing bid but <50% or >12m misses tail-fee trigger ($0)",
+      "actor": "external",
+      "when": { "phase": "COMPETING_AND_VOTE", "competing": "ANNOUNCED_PENDING" },
+      "set": { "phase": "TERMINAL", "vote": "FAILED", "outcome": "VOTE_FAIL_NO_TAIL_FEE_0" }
+    },
+    {
+      "id": "R07",
+      "clause": "Sec 8.1(b)(iii)",
+      "label": "Stockholders reject merger with no competing bid (clean $0 exit)",
+      "actor": "external",
+      "when": { "phase": "COMPETING_AND_VOTE", "competing": { "ne": "ANNOUNCED_PENDING" } },
+      "set": { "phase": "TERMINAL", "vote": "FAILED", "outcome": "CLEAN_EXIT_0" }
+    },
+    {
+      "id": "R08",
+      "clause": "Sec 7.1(b)",
+      "label": "Antitrust and foreign-investment approvals clear before October 24, 2022",
+      "actor": "external",
+      "when": { "phase": "REGULATORY" },
+      "set": { "phase": "INTERIM_COMPLIANCE", "reg": "CLEARED_ON_TIME" }
+    },
+    {
+      "id": "R09",
+      "clause": "Sec 8.1(b)(i)(y) / 8.6(b)",
+      "label": "Regulatory delay triggers automatic 6-month drop-dead extension (Buyer pays filing fees)",
+      "actor": "external",
+      "when": { "phase": "REGULATORY" },
+      "set": { "phase": "INTERIM_COMPLIANCE", "reg": "EXTENDED_6M", "clock": "EXT_6M_REG" }
+    },
+    {
+      "id": "R10",
+      "clause": "Sec 8.1(b)(ii)",
+      "label": "Final non-appealable government injunction blocks closing (clean $0 exit)",
+      "actor": "external",
+      "when": { "phase": "REGULATORY" },
+      "set": { "phase": "TERMINAL", "reg": "FINAL_BLOCK", "outcome": "CLEAN_EXIT_0" }
+    },
+    {
+      "id": "R11",
+      "clause": "Sec 7.2",
+      "label": "Both sides fully comply with interim covenants and representations",
+      "actor": "external",
+      "when": { "phase": "INTERIM_COMPLIANCE", "seller_status": "CLEAN", "buyer_status": "CLEAN" },
+      "set": { "phase": "FINANCING_CHECK" }
+    },
+    {
+      "id": "R12",
+      "clause": "Sec 6.4 / 7.2(b)(i) / Art. I",
+      "label": "Seller exhibits sub-MAE operational or disclosure deviation (insufficient to block close)",
+      "actor": "adversary",
+      "when": { "phase": "INTERIM_COMPLIANCE", "seller_status": "CLEAN", "buyer_status": "CLEAN" },
+      "set": { "phase": "FINANCING_CHECK", "seller_status": "SUB_MAE_ISSUE" }
+    },
+    {
+      "id": "R13",
+      "clause": "Sec 7.2 + 8.1(d)(i)",
+      "label": "Seller commits material breach but cures within the 30-calendar-day cure window",
+      "actor": "adversary",
+      "when": { "phase": "INTERIM_COMPLIANCE", "seller_status": "CLEAN", "buyer_status": "CLEAN" },
+      "set": { "phase": "FINANCING_CHECK", "seller_status": "MATERIAL_BREACH_CURED" }
+    },
+    {
+      "id": "R14",
+      "clause": "Sec 7.2(a)-(c)",
+      "label": "Seller commits uncured material breach causing Section 7.2 condition failure",
+      "actor": "adversary",
+      "when": { "phase": "INTERIM_COMPLIANCE", "seller_status": "CLEAN", "buyer_status": "CLEAN" },
+      "set": { "seller_status": "MATERIAL_BREACH_UNCURED" }
+    },
+    {
+      "id": "R15",
+      "clause": "Preamble + Sec 6.3 / 6.8 / 6.10",
+      "label": "Buyer or Equity Investor personally breaches a directly bound Specified Provision",
+      "actor": "self",
+      "when": { "phase": "INTERIM_COMPLIANCE", "seller_status": "CLEAN", "buyer_status": "CLEAN" },
+      "set": { "buyer_status": "SPECIFIED_COVENANT_BREACH" }
+    },
+    {
+      "id": "R16",
+      "clause": "Sec 7.2(a)-(c)",
+      "label": "After Buyer Specified Provision breach, Seller also commits uncured material breach",
+      "actor": "adversary",
+      "when": {
+        "phase": "INTERIM_COMPLIANCE",
+        "buyer_status": "SPECIFIED_COVENANT_BREACH",
+        "seller_status": "CLEAN"
+      },
+      "set": { "seller_status": "MATERIAL_BREACH_UNCURED" }
+    },
+    {
+      "id": "R17",
+      "clause": "Sec 2.2",
+      "label": "Seller remains compliant after Buyer breach and advances to financing check",
+      "actor": "external",
+      "when": {
+        "phase": "INTERIM_COMPLIANCE",
+        "buyer_status": "SPECIFIED_COVENANT_BREACH",
+        "seller_status": "CLEAN"
+      },
+      "set": { "phase": "FINANCING_CHECK" }
+    },
+    {
+      "id": "R18",
+      "clause": "Sec 8.1(d)(i)",
+      "label": "Compliant Buyer terminates fee-free for Seller uncured material breach",
+      "actor": "self",
+      "when": {
+        "phase": "INTERIM_COMPLIANCE",
+        "seller_status": "MATERIAL_BREACH_UNCURED",
+        "buyer_status": "CLEAN"
+      },
+      "set": { "phase": "TERMINAL", "outcome": "CLEAN_EXIT_0" }
+    },
+    {
+      "id": "R19",
+      "clause": "Sec 7.2 + 8.1(c)(i) + 8.1(d)(i)",
+      "label": "Mutual material breach bars both termination rights while Sec 7.2 failure blocks closing",
+      "actor": "external",
+      "when": {
+        "phase": "INTERIM_COMPLIANCE",
+        "seller_status": "MATERIAL_BREACH_UNCURED",
+        "buyer_status": { "ne": "CLEAN" }
+      },
+      "set": { "phase": "TERMINAL", "outcome": "MUTUAL_BREACH_LIMBO" }
+    },
+    {
+      "id": "R20",
+      "clause": "Sec 6.10",
+      "label": "Debt financing ready with margin loan-to-value within 20% limit",
+      "actor": "external",
+      "when": { "phase": "FINANCING_CHECK" },
+      "set": { "phase": "CLOSING_DECISION", "tesla_ltv": "OK", "debt": "READY" }
+    },
+    {
+      "id": "R21",
+      "clause": "Sec 6.10(a)(ii)(A) / 6.10(f)",
+      "label": "Collateral stock drop exceeds 20% LTV ceiling; Equity Investor must pledge more shares or replace funding",
+      "actor": "external",
+      "when": { "phase": "FINANCING_CHECK" },
+      "set": {
+        "phase": "CLOSING_DECISION",
+        "tesla_ltv": "LTV_EXCEEDED_TOPUP_REQUIRED",
+        "debt": "READY"
+      }
+    },
+    {
+      "id": "R22",
+      "clause": "Sec 9.9(b)(ii) + 8.3(c)(ii)",
+      "label": "Lenders independently pull debt without Buyer breach -> specific performance unavailable, $1B cap",
+      "actor": "external",
+      "when": { "phase": "FINANCING_CHECK" },
+      "set": {
+        "phase": "TERMINAL",
+        "debt": "COLLAPSE_NO_FAULT",
+        "outcome": "BUYER_WALK_1B_BANK_COLLAPSE"
+      }
+    },
+    {
+      "id": "R23",
+      "clause": "Sec 6.10(a)(iv) + 9.13",
+      "label": "Financing dispute triggered following Buyer breach -> lender funding contested in New York forum",
+      "actor": "external",
+      "when": { "phase": "FINANCING_CHECK", "buyer_status": "SPECIFIED_COVENANT_BREACH" },
+      "set": { "phase": "CLOSING_DECISION", "debt": "DISPUTED_NY_9_13" }
+    },
+    {
+      "id": "R24",
+      "clause": "Sec 2.2",
+      "label": "Buyer proceeds to close and funds $44B merger consideration",
+      "actor": "self",
+      "when": { "phase": "CLOSING_DECISION", "debt": "READY" },
+      "set": { "phase": "TERMINAL", "buyer_willing": true, "outcome": "CLOSED_44B_NORMAL" }
+    },
+    {
+      "id": "R25",
+      "clause": "Sec 9.9(b) + 9.9(c)",
+      "label": "Buyer refuses to close; Seller sues for specific performance and freezes October 24 drop-dead clock",
+      "actor": "adversary",
+      "when": { "phase": "CLOSING_DECISION", "debt": "READY" },
+      "set": {
+        "phase": "LITIGATION",
+        "buyer_willing": false,
+        "clock": "FROZEN_SUIT_9_9_C"
+      }
+    },
+    {
+      "id": "R26",
+      "clause": "Sec 8.1(c)(iii) + 8.3(b)(ii)",
+      "label": "Buyer refuses to close; Seller voluntarily terminates to collect $1B reverse fee",
+      "actor": "adversary",
+      "when": { "phase": "CLOSING_DECISION", "debt": "READY" },
+      "set": {
+        "phase": "TERMINAL",
+        "buyer_willing": false,
+        "outcome": "BUYER_WALK_1B_SELLER_CHOICE"
+      }
+    },
+    {
+      "id": "R27",
+      "clause": "Sec 9.9(a) + 9.10 + 9.13",
+      "label": "Seller sues in Delaware to compel Buyer to enforce debt commitment against banks in New York",
+      "actor": "adversary",
+      "when": { "phase": "CLOSING_DECISION", "debt": "DISPUTED_NY_9_13" },
+      "set": {
+        "phase": "LITIGATION",
+        "buyer_willing": false,
+        "clock": "FROZEN_SUIT_9_9_C"
+      }
+    },
+    {
+      "id": "R28",
+      "clause": "Sec 9.9(b) + 9.9(c)",
+      "label": "Delaware Court of Chancery orders specific performance of $44B closing",
+      "actor": "adversary",
+      "when": { "phase": "LITIGATION", "debt": "READY" },
+      "set": { "phase": "TERMINAL", "outcome": "BUYER_FORCED_44B" }
+    },
+    {
+      "id": "R29",
+      "clause": "Sec 6.10(a)(iv) + 9.9(b) + 9.13",
+      "label": "New York court compels lenders to fund; Delaware court enforces $44B closing",
+      "actor": "adversary",
+      "when": { "phase": "LITIGATION", "debt": "DISPUTED_NY_9_13" },
+      "set": { "phase": "TERMINAL", "debt": "READY", "outcome": "BUYER_FORCED_44B" }
+    },
+    {
+      "id": "R30",
+      "clause": "Sec 9.10 vs Sec 9.13",
+      "label": "Delaware merger action and New York lender action split into prolonged multi-forum stall",
+      "actor": "external",
+      "when": { "phase": "LITIGATION", "debt": "DISPUTED_NY_9_13" },
+      "set": { "phase": "TERMINAL", "outcome": "SPLIT_FORUM_STALL" }
+    }
+  ],
+  "risk_probes": [
+    {
+      "id": "P01",
+      "label": "No unilateral $1B walk-away right -> exposed to $44B specific performance",
+      "clause": "Sec 8.1(d) / 8.3(b) / 9.9(b)",
+      "scope": "all",
+      "when": { "outcome": "BUYER_FORCED_44B" }
+    },
+    {
+      "id": "P02",
+      "label": "Specific performance litigation automatically freezes October 24 drop-dead date",
+      "clause": "Sec 8.1(b) / 9.9(c)",
+      "scope": "all",
+      "when": { "clock": "FROZEN_SUIT_9_9_C" }
+    },
+    {
+      "id": "P03",
+      "label": "Personal Specified Provision breach strips Sec 8.1(d)(i) termination right -> mutual-breach limbo",
+      "clause": "Preamble / Sec 6.3 / 6.8 / 8.1(d)(i)",
+      "scope": "all",
+      "when": { "outcome": "MUTUAL_BREACH_LIMBO" }
+    },
+    {
+      "id": "P04",
+      "label": "Sub-MAE operational or disclosure disputes cannot block $44B specific performance",
+      "clause": "Sec 6.4 / 7.2(b)(i) / Art. I",
+      "scope": "all",
+      "when": { "seller_status": "SUB_MAE_ISSUE", "outcome": "BUYER_FORCED_44B" }
+    },
+    {
+      "id": "P05",
+      "label": "Financing dispute splits Delaware merger forum against New York exclusive bank forum",
+      "clause": "Sec 9.10 vs Sec 9.13",
+      "scope": "all",
+      "when": { "outcome": "SPLIT_FORUM_STALL" }
+    },
+    {
+      "id": "P06",
+      "label": "Collateral stock drop breaches 20% margin loan-to-value ceiling, forcing top-up or replacement cash",
+      "clause": "Sec 6.10(a)(ii)(A) / 6.10(f)",
+      "scope": "terminal",
+      "when": { "tesla_ltv": "LTV_EXCEEDED_TOPUP_REQUIRED", "phase": "TERMINAL" }
+    },
+    {
+      "id": "P07",
+      "label": "Regulatory delay auto-extends drop-dead date by 6 months with Buyer bearing filing fees",
+      "clause": "Sec 8.1(b)(i)(y) / 8.6(b)",
+      "scope": "terminal",
+      "when": { "reg": "EXTENDED_6M", "phase": "TERMINAL" }
+    },
+    {
+      "id": "P08",
+      "label": "Competing bid spoils stockholder vote but misses 12-month / 50% tail-fee threshold ($0 recovery)",
+      "clause": "Sec 8.3(a)(i) / 8.6",
+      "scope": "all",
+      "when": { "outcome": "VOTE_FAIL_NO_TAIL_FEE_0" }
+    }
+  ],
+  "patch": {
+    "description": "Tier-A: carve non-closing Specified Provisions (e.g. Sec 6.8) out of Sec 8.1(d)(i) termination bar; Tier-B: grant Buyer unilateral capped reverse-termination walk-away right extinguishing Sec 9.9(b) specific performance.",
+    "disable_ids": ["R19", "R25", "R26", "R27", "R28", "R29", "R30"],
+    "replace_transitions": [
+      {
+        "id": "R18",
+        "clause": "Patched Sec 8.1(d)(i)",
+        "label": "Buyer retains fee-free termination right for uncured Seller material breach despite non-closing covenant dispute",
+        "actor": "self",
+        "when": {
+          "phase": "INTERIM_COMPLIANCE",
+          "seller_status": "MATERIAL_BREACH_UNCURED"
+        },
+        "set": { "phase": "TERMINAL", "outcome": "CLEAN_EXIT_0" }
+      }
+    ],
+    "add_transitions": [
+      {
+        "id": "R25P",
+        "clause": "Patched Sec 8.1(d) / 9.9(b)",
+        "label": "Buyer exercises unilateral capped walk-away right, terminating specific performance",
+        "actor": "self",
+        "when": { "phase": "CLOSING_DECISION", "debt": "READY" },
+        "set": {
+          "phase": "TERMINAL",
+          "buyer_willing": false,
+          "outcome": "BUYER_WALK_1B_SELLER_CHOICE"
+        }
+      },
+      {
+        "id": "R27P",
+        "clause": "Patched Sec 8.3(c) / 9.9(b)",
+        "label": "Buyer exercises capped financing-dispute exit without cross-state litigation",
+        "actor": "self",
+        "when": { "phase": "CLOSING_DECISION", "debt": "DISPUTED_NY_9_13" },
+        "set": {
+          "phase": "TERMINAL",
+          "buyer_willing": false,
+          "outcome": "BUYER_WALK_1B_BANK_COLLAPSE"
+        }
+      }
+    ]
+  }
+}
