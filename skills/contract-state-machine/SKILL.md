@@ -1,89 +1,89 @@
 ---
 name: contract-state-machine
-description: "用确定性静态校验与形式化状态机穷举审查复杂交易合同（并购、投融资 SPA/SHA、对赌回购、担保质押、长周期商事协议）：自动清洗 Word 增删痕与批注、抽取全生命周期三权状态模型、通过确定性脚本穷举全路径与对手锁死区、执行改稿补丁前后回归并用交付门禁输出零代码黑话的因果链报告。不用于简单错别字校对、通用法条问答或无博弈结构的模板填空。Use when asked to formally verify or adversarially review complex contracts via state-machine analysis."
+description: "用确定性静态校验与形式化状态机穷举审查复杂交易合同（并购、投融资 SPA/SHA、对赌回购、担保质押、长周期商事协议）：自动清洗 Word 增删痕与批注、抽取全生命周期三权状态模型、通过确定性脚本穷举全路径与对手锁死区、执行改稿补丁前后回归并用交付门禁输出零代码黑话的因果链报告。不用于简单错别字校对、通用法条问答或无博弈结构的模板填空。当需要通过状态机分析对复杂合同执行形式化验证或对抗式审查时使用。"
 ---
 
-# Contract State Machine
+# 合同状态机审查（Contract State Machine）
 
-Free-form reading only catches failure modes you already thought to check. Shift static checks, exhaustive interleaving traversal, adversarial lock-in computation, and delivery linting into deterministic Python scripts; reserve your reasoning for accurate clause modeling and plain-language causal synthesis.
+自由阅读只能抓住你本来就想到去查的失效模式。把静态校验、全路径交错遍历、对手锁死区计算和交付门禁校验交给确定性 Python 脚本；把推理精力留给精准条款建模与白话因果综合。
 
-## Pre-Flight
+## 启动前检查
 
-Confirm two inputs before starting:
-1. **Target contract file(s)** (`.docx`, `.txt`, `.md`, `.htm`/`.html`) and exact review baseline.
-2. **Perspective (`self` vs `adversary`)** — e.g., Buyer vs Seller, Investor vs Founder/Company.
+开始前确认两项输入：
+1. **目标合同文件**（`.docx`、`.txt`、`.md`、`.htm`/`.html`）以及准确的审查基线。
+2. **审查立场（`self` 对 `adversary`）**——例如买方对卖方、投资方对创始人/公司。
 
-Never invent missing facts or alter the baseline silently.
+绝不臆造缺失事实，也绝不静默篡改基线。
 
-## Workflow (L1 -> L4)
+## 工作流（L1 -> L4）
 
-### L1 — Static Baseline Extraction & Deterministic Lint
+### L1 — 静态基线抽取与确定性校验
 
-Run `scripts/extract_and_lint.py` on every input contract file first (stdlib only, handles `.docx` Word `<w:del>` stripping, `<w:ins>` acceptance, and `<w:comment>` extraction):
+先对每一份输入合同文件运行 `scripts/extract_and_lint.py`（仅使用标准库，自动处理 `.docx` 的 Word `<w:del>` 删除痕剔除、`<w:ins>` 插入痕接受及 `<w:comment>` 批注提取）：
 
 ```bash
 python scripts/extract_and_lint.py <contract_file> --dump-text <clean_baseline.txt>
 python scripts/extract_and_lint.py <contract_file> --json
 ```
 
-Record and verify before reading further:
-- Tracked insertions/deletions and comments (if `.docx`); confirm baseline text matches intended version.
-- Section index, broken internal cross-references (separating genuine broken numbers from external statutory citations), unfilled placeholders (`[●]`, `TBD`, `____`), and money/ratio/date arithmetic consistency.
-- Preamble and signature-block **personal direct-binding cues** (e.g., actual controller/founder joint liability, `solely for purposes of Sections ...` carve-ins piercing an SPV shield).
+继续阅读前，先记录并核实以下内容：
+- 修订插入/删除痕迹与批注（若为 `.docx`）；确认基线文本与预期版本一致。
+- 条款索引、断链的内部交叉引用（将真正断链的条号与外部法规引用区分开）、未填占位符（`[●]`、`TBD`、`____`），以及金额/比例/日期的算术一致性。
+- 序言与签署页的**主体直接绑定线索**（例如实际控制人/创始人连带责任、刺穿 SPV 隔离壳的 `solely for purposes of Sections ...` 直接绑定条款）。
 
-### L2 — Full-Lifecycle Three-Rights IR & Invariants
+### L2 — 全生命周期三权中间表示与不变量
 
-Read `references/modeling_checklist.md` and extract the clean baseline across **all 8 lifecycle stages** (subject direct-binding, competing proposals/pre-emption, approvals/votes, interim covenants & public statements, financing/escrow/margin-LTV, closing conditions & MAE thresholds, termination rights & material-breach bars, remedies & split-forum enforcement). Mark unused stages explicitly as `N/A` with a 1-line reason — never cherry-pick a single known dispute.
+阅读 `references/modeling_checklist.md`，按**全部 8 个生命周期阶段**抽取干净基线（主体直接绑定边界、竞购要约/优先权、审批与表决、过渡期承诺与公开表态、融资/托管/质押率 LTV、交割先决条件与重大不利影响 MAE 门槛、终止权与重大违约剥夺条款、救济方式与跨法域分裂管辖执行）。未涉及的阶段必须显式标注 `N/A` 并附 1 行理由——绝不挑拣单一已知争议。
 
-Enforce three modeling rules:
-1. **Separate Condition / Termination / Remedy** into distinct guards and transitions; never merge a closing condition with a termination switch or remedy.
-2. **State hard invariants upfront**: legal invariants (e.g., funds released without title or unilateral unwind; mutual-breach limbo) and economic invariants (breach/stall cheaper than performance).
-3. **Carve out the Human Commercial Judgment Zone**: pricing, risk appetite, fee caps, and confidentiality boundaries stay in a dedicated human decision list — do not hard-code subjective business tradeoffs as deterministic failures.
+强制执行三条建模规则：
+1. **将条件（Condition）/ 终止（Termination）/ 救济（Remedy）拆分为独立守卫与转移**；绝不把交割先决条件与终止开关或违约救济混为一谈。
+2. **提前声明硬不变量**：法律不变量（例如资金放款却未取得权属且无单方撤回路径；双方违约僵局）与经济不变量（违约/拖延成本低于履约成本）。
+3. **划出人工商业判断区**：定价、风险偏好、分手费上限与保密边界保留在独立的人工决策清单中——不要把主观商业权衡硬编码为确定性失败。
 
-### L3 — Declarative JSON FSM & Adversarial Attractor Verification
+### L3 — 声明式 JSON 状态机与对手锁死区验证
 
-Write **only** a declarative JSON spec following `references/modeling_checklist.md` (and `examples/twitter_musk_2022/fsm_spec.json`). Never hand-code BFS loops or attractor fixed points from scratch.
+严格参照 `references/modeling_checklist.md`（以及 `examples/twitter_musk_2022/fsm_spec.json`），**只**编写声明式 JSON 规格文件。绝不从零手写广度优先遍历（BFS）循环或对手锁死区不动点计算。
 
-Run the deterministic verifier:
+运行确定性验证器：
 
 ```bash
 python scripts/verify_contract_fsm.py --spec <fsm_spec.json>
 python scripts/verify_contract_fsm.py --spec <fsm_spec.json> --patch <patch.json> --json
 ```
 
-Mandatory verification gates before moving to L4:
-- **Zero modeling dead branches**: inspect `dead_transitions` (0-hit rules); fix guard bugs or remove unreachable duplicate rules until every modeled clause rule fires.
-- **Inspect broken-chain deadlocks**: every active non-terminal state with `0` outgoing transitions is either a genuine contract gap ("stuck mid-transaction with no forward or exit path") or a modeling omission — classify and verify against contract text.
-- **Audit the adversary lock-in zone**: states where `adversary` can force a bad terminal or deadlock and `self` has no unilateral escape (never count adversary voluntary concession as an escape).
-- **Eliminate false positives**: verify shortest concrete witness paths against exact contract wording before reporting any finding.
-- **Patch regression gate**: encode proposed clause fixes into `patch` (`disable_ids` / `replace_transitions` / `add_transitions`) and re-run `verify_contract_fsm.py`. Confirm adversary lock-in states and severe out-of-control paths drop as intended with `0` newly introduced deadlocks.
+进入 L4 前必须通过以下强制验证门禁：
+- **零建模死分支**：检查 `dead_transitions`（0 次触发的规则）；修复守卫逻辑缺陷或移除不可达的重复规则，直到每条已建模条款规则均能触发。
+- **逐一核查断链死锁**：每个仍有 `0` 条出边的活跃非终态，要么是真实的合同漏洞（“卡在交易中途既无法推进也无法退出”），要么是建模遗漏——必须对照合同原文分类核实。
+- **审计对手锁死区**：识别 `adversary` 能强迫进入坏终局或死锁且 `self` 没有单方脱身路径的状态（绝不把对手方自愿让步算作脱身路径）。
+- **消除误报**：在报告任何发现之前，对照合同原文逐字核验最短具体见证路径。
+- **补丁回归门禁**：将拟议条款修订编码为 `patch`（`disable_ids` / `replace_transitions` / `add_transitions`）并重新运行 `verify_contract_fsm.py`。确认对手锁死状态与严重失控路径按预期下降，且新引入的死锁数为 `0`。
 
-### L4 — Plain-Language Causal Delivery & Report Lint Gate
+### L4 — 白话因果交付与报告门禁校验
 
-Write the review report so a non-technical decision-maker who has not read the raw contract can grasp every mechanism and negotiate redlines immediately:
+撰写审查报告时，确保未读过原始合同的非技术决策者也能立即看懂每条风险机制并直接拿着改稿谈判：
 
-1. **Full-Path & Outcome Distribution Overview**: L1 static summary, total reachable states, total terminal paths, adversary lock-in share, and complete terminal outcome distribution table.
-2. **Severity-Grouped 4-Step Causal Chains** (objective facts only; cite clause numbers in parentheses):
-   - **Trigger**: objective event that initiates the path.
-   - **Clause Lock-In Mechanism**: sequential clause-by-clause chain explaining who holds each switch and why apparent exits are blocked.
-   - **Legal & Economic Consequence**: terminal state and concrete financial/performance exposure.
-   - **Minimal Redline Patch**: separate **Tier-A Textual Plug** (closes drafting hole without repricing core risk) vs **Tier-B Commercial Renegotiation** (reallocates risk; note likely counterparty ask).
-3. **Plain-Language Mermaid Flow Diagram**: lifecycle mainline + lock-in red zones using natural-language labels only.
-4. **Patch Regression Comparison**: before-vs-after counts of lock-in states, out-of-control paths, and broken-chain deadlocks.
-5. **Human Commercial Judgment Zone**: explicit open business decisions requiring human sign-off.
+1. **全路径与终局分布总览**：L1 静态摘要、总可达状态数、总终局路径数、对手锁死区占比，以及完整的终局结果分布表。
+2. **按严重程度分组的四步因果链**（仅陈述客观事实；括号标注条款号）：
+   - **触发情形**：启动该路径的客观事件。
+   - **条款锁死机制**：按顺序逐条拆解条款链条，说明每个开关掌握在谁手里、为何表面看似存在的退路被堵死。
+   - **法律与经济后果**：终局状态以及具体的资金或履约敞口。
+   - **最小红线补丁**：明确区分**A 级文本补洞**（在不重定核心风险定价的前提下堵住起草漏洞）与**B 级商业重谈**（重新分配风险，并注明对手方可能的要价）。
+3. **白话 Mermaid 流程图**：用纯自然语言标签画出生命周期主线与锁死红区。
+4. **补丁回归对比**：对比改稿前后锁死状态数、失控路径数与断链死锁数的变化。
+5. **人工商业判断区**：明确列出需要人类拍板的开放式商业决策。
 
-Run the delivery lint gate and fix every reported error before delivering:
+运行交付门禁脚本并修复全部报错后再交付：
 
 ```bash
 python scripts/lint_report.py --report <report.md>
 ```
 
-Delivery is blocked until `lint_report.py` exits `0` (zero leaked rule IDs like `R01`/`H1`, zero `snake_case` or `ALL_CAPS_ENUM` tokens, zero unexpanded acronyms like bare `MAE`, zero untranslated legal/CS jargon like `但书`/`吸引子`/`BFS`, zero mind-reading phrasing, and all required sections present).
+在 `lint_report.py` 退出码为 `0` 之前禁止交付（零泄露的规则编号如 `R01`/`H1`、零 `snake_case` 或 `ALL_CAPS_ENUM` 标识符、零未展开缩略词如裸 `MAE`、零未翻译的法言法语或计算机术语如 `但书`/`吸引子`/`BFS`、零揣测主观意图的表述，且所有必需章节齐全）。
 
-## Resources
+## 资源清单
 
-- `scripts/extract_and_lint.py` — L1 extractor & static linter (`.txt`, `.md`, `.htm/.html`, `.docx` redlines/comments).
-- `references/modeling_checklist.md` — 8-stage lifecycle checklist, adversarial patterns, and JSON spec reference.
-- `scripts/verify_contract_fsm.py` — L3 declarative BFS, broken-chain deadlock, adversarial attractor, and patch regression engine.
-- `scripts/lint_report.py` — L4 plain-language delivery gate.
-- `examples/twitter_musk_2022/fsm_spec.json` — Complete worked public-deal spec reproducing `239` states / `130` terminals / `88` lock-in / `40` severe paths -> `0` / `0` after patch.
+- `scripts/extract_and_lint.py` — L1 文本抽取与静态校验器（支持 `.txt`、`.md`、`.htm/.html` 及 `.docx` 修订痕/批注）。
+- `references/modeling_checklist.md` — 8 阶段全生命周期建模检查清单、常见对抗模式与 JSON 规格速查。
+- `scripts/verify_contract_fsm.py` — L3 声明式全路径遍历、断链死锁检测、对手锁死区计算与补丁回归引擎。
+- `scripts/lint_report.py` — L4 白话交付门禁校验器。
+- `examples/twitter_musk_2022/fsm_spec.json` — 完整公开交易示例规格，复现 `239` 个状态 / `130` 条终局路径 / `88` 个锁死状态 / `40` 条严重失控路径 -> 补丁后降至 `0` / `0`。
