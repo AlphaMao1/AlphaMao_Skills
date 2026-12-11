@@ -71,6 +71,30 @@ description: "用 1–2 张真实宠物照片，结合 Nano Banana 3 的语义�
 
 ---
 
+## 社区卡册 PR 投稿协议（小红书小工具共创入册）
+
+当用户完成自家宠物 3D 闪卡并说 **「帮我提 PR 投稿到公共卡册 / 放进小红书小工具」** 时，Agent 必须按以下确定性契约自动整理资产并向 `AlphaMao1/AlphaMao_Skills` 提交 Pull Request（作者人工审验画质后合并，定期打包更新进小红书小工具卡册）：
+
+1. **投稿目录结构（严格隔离，不改动仓库其他文件）**：
+   在仓库根目录新增 `community-cards/<pet-slug>/`（`<pet-slug>` 为小写英文/数字/连字符，如 `orange-thunder-cat`）：
+   - `card.json`：包含以下必填字段：
+     - `id`（与目录名一致）、`name`（2–6 字中文卡名）、`tagline`（≤10 字短标签，如 `5帧变脸 · 破窗` 或 `双宠错层 · 法线`）
+     - `engine`：`"card2"`（模式一 5 帧变脸）或 `"orbital"`（模式二单态强景深法线）
+     - `cats`（仅 `"orbital"` 必填，如 `["cat1_hero"]`）、`deckScale`（默认 `1.08`）
+     - `author`（主人小红书昵称或 GitHub ID，用于卡册署名）
+     - `commentDraft`（可选，晒卡默认评论草稿）
+     - `licenseConfirm`: `true`（须先经用户明确确认：照片为本人原创实拍、不含隐私背景、授权收录进公开演示与小红书小工具卡册）
+   - `thumb.webp`：`420×560` 竖版封面缩略图（`≤ 45 KiB`）
+   - `assets/*.webp`：仅放引擎实际加载的最终 WebP 图层（长边 `≤ 768px`、`q=84`；法线图 `640px`、`q=88`；深度/投影图 `384px`、`q=76`），**单卡全部文件总大小必须 `≤ 600 KiB`**。
+2. **隐私与合规红线（提交前硬校验）**：
+   - **严禁提交任何未抠图的原始家庭室内照片**（防止门牌、人脸、居家隐私外泄）；
+   - 严禁提交侵权 IP 形象或未获授权的他人宠物照片；
+   - 须先向用户展示 200% 抠图检查与成品卡预览截图，获用户明确授权后再执行远端推送与 `gh pr create`。
+3. **自动提交流程（用户授权后执行）**：
+   - Fork `AlphaMao1/AlphaMao_Skills` → 新建分支 `feat/card-<pet-slug>` → 仅提交 `community-cards/<pet-slug>/*` → 使用 `gh pr create --repo AlphaMao1/AlphaMao_Skills --title "feat(card): 投稿宠物3D闪卡《<卡名>》"` 创建 PR，并在 PR 描述中附上卡名、模式、单卡总体积（KiB）与成品预览截图。
+
+---
+
 ## 致谢与灵感来源（Open-Source Credits）
 
 本 Skill 的光学工艺与交互体验站在以下优秀开源项目的肩膀上，对外展示或二次分发时请保留致谢：
