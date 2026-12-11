@@ -1,0 +1,51 @@
+{
+  "title": "宠物闪卡册",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "label": "01",
+      "slots": [
+        {
+          "id": "card2",
+          "name": "一念萌煞",
+          "engine": "webgl-6layer",
+          "assetBase": "./assets/",
+          "thumb": "./assets/thumb_card2.jpg"
+        },
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "label": "02",
+      "slots": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "label": "03",
+      "slots": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "label": "04",
+      "slots": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}
