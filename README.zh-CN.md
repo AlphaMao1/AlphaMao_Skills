@@ -6,7 +6,7 @@
 
 [English](README.md) | **简体中文**
 
-**从真实日常工作流里长出来的开源 AI Agent Skills——把复杂合同拆成状态机穷举死锁与锁死区、持续追踪优质博主不漏信号、用直觉泵拆解卡壳难题、把一本书/一门课变成不会断片的持久学习空间、把静态 UI 截图做成画风统一的演示视频，甚至帮你挑对电影院和影厅。**
+**从真实日常工作流里长出来的开源 AI Agent Skills——把宠物照片变成真 3D 立体全息闪卡与电子卡册、把复杂合同拆成状态机穷举死锁与锁死区、持续追踪优质博主不漏信号、用直觉泵拆解卡壳难题、把一本书/一门课变成不会断片的持久学习空间、把静态 UI 截图做成画风统一的演示视频，甚至帮你挑对电影院和影厅。**
 
 > 找基本面投研与建模工具？请直接看 **[research-studio](https://github.com/AlphaMao1/research-studio/blob/main/README.zh-CN.md)**（[在线沙箱](https://research-studio-856206696998.us-central1.run.app)）、**[AlphaMao-technology-mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping/blob/main/README.zh-CN.md)**，以及金融总入口 **[investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md)**。
 
@@ -16,6 +16,7 @@
 
 | Skill | 什么时候用它 | 文档与目录 |
 | :--- | :--- | :--- |
+| **Pet 3D Holo Card（宠物真 3D 立体全息闪卡）** | 用 1–2 张宠物实拍照片，结合 Nano Banana 3 的语义分层、多帧一致性与 1:1 法线贴图能力，制作 4×MSAA WebGL2 真 3D 宝可梦级全息闪卡（支持双态 5 帧变脸破窗 & 实时手电筒法线扫光）与 3D 皮革翻页卡册（[在线试玩](https://alphamao1.github.io/AlphaMao_Skills/)）。 | [`skills/pet-3d-holo-card/`](./skills/pet-3d-holo-card/README.zh-CN.md) |
 | **Contract State Machine（复杂合同状态机审查）** | 并购、投融资 SPA/SHA、分期打款与共管回购协议来回改了几轮，靠人脑已经模拟不完所有路径——自动清洗 Word 修订痕与批注，用零依赖 Python 状态机穷举全路径、标出断链死胡同与对手锁死区，并把改稿补丁写回代码回归验证（内置马斯克 440 亿美元收购推特可复现盲测案例）。 | [`skills/contract-state-machine/`](./skills/contract-state-machine/README.zh-CN.md) |
 | **Creator Research Tracker** | 你在 X、YouTube、播客或 Newsletter 上长期关注几位硬核博主——把他们的持续更新自动整理成中文追踪报告与待核验研究线索，告别刷信息流。 | [`skills/creator-research-tracker/`](./skills/creator-research-tracker/README.zh-CN.md) |
 | **Intuition Pumps（直觉泵）** | 思考卡壳、被似是而非的论证绕晕，或 AI 一直在浅层打转——从丹尼特《直觉泵》77 个思考工具里匹配最对症的工具直接破局。 | [`skills/intuition-pumps/`](./skills/intuition-pumps/README.zh-CN.md) |
@@ -31,6 +32,7 @@
 
 ```bash
 # 通过 skills.sh 一键安装单个 Skill
+npx skills add AlphaMao1/AlphaMao_Skills --skill pet-3d-holo-card
 npx skills add AlphaMao1/AlphaMao_Skills --skill contract-state-machine
 npx skills add AlphaMao1/AlphaMao_Skills --skill creator-research-tracker
 npx skills add AlphaMao1/AlphaMao_Skills --skill intuition-pumps
@@ -71,6 +73,7 @@ flowchart LR
       SVC["stanford-vibe-coding-course<br/>Stanford CS146S 学习系统"]
     end
     subgraph MU["3. 视觉生产与决策审查工具"]
+      P3D["pet-3d-holo-card<br/>宠物真 3D 立体全息闪卡与电子卡册"]
       CSM["contract-state-machine<br/>复杂合同状态机死锁与锁死审查"]
       USF["ui-showreel-forge<br/>链式垫图 UI 演示视频"]
       PMT["pick-movie-theater<br/>影院、影厅与选座决策"]

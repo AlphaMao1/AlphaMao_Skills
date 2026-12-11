@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>宠物 3D 立体闪卡册</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body class="env-dark">
+  <!-- Ultra-Minimal Top Bar (zero clutter!) -->
+  <header class="top-chrome">
+    <div class="brand">
+      <h1>宠物闪卡册</h1>
+    </div>
+    <div class="chrome-actions">
+      <button id="btn-prev-page" type="button" class="chrome-btn">上一页</button>
+      <button id="btn-next-page" type="button" class="chrome-btn">下一页</button>
+      <button id="btn-toggle-cover" type="button" class="chrome-btn">合上封面</button>
+    </div>
+  </header>
+
+  <!-- 3D Page-Turning Leather Collector's Binder -->
+  <main id="desk" class="desk">
+    <div id="binder-stage" class="binder-stage">
+      <div id="binder-book" class="binder-book is-open">
+        <div class="leather-board back-board"></div>
+        <div class="static-left-base"><div class="inner-linen"></div></div>
+
+        <div class="binder-spine" aria-hidden="true">
+          <div class="ring-unit"><span class="ring-arch"></span></div>
+          <div class="ring-unit"><span class="ring-arch"></span></div>
+          <div class="ring-unit"><span class="ring-arch"></span></div>
+        </div>
+
+        <div id="sheets-host" class="sheets-host"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fullscreen 4xMSAA 6-Layer 3D Inspection Stage (zero noisy chrome!) -->
+  <div id="inspect-backdrop" class="inspect-backdrop" aria-hidden="true">
+    <div id="webgl-stage" class="webgl-stage"></div>
+
+    <!-- Smooth FLIP transition proxy for poke-holo sleeve extract & tuck-back -->
+    <div id="flip-proxy" class="flip-proxy" hidden>
+      <img id="flip-proxy-img" src="" alt="">
+    </div>
+
+    <div class="inspect-controls">
+      <button id="btn-return-sleeve" type="button" class="minimal-pill top-left">← 收回卡册</button>
+      <div class="bottom-pills">
+        <button id="btn-slab" type="button" class="minimal-pill">磁吸保护盒</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

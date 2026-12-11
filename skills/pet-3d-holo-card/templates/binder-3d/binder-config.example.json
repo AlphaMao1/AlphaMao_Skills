@@ -1,0 +1,54 @@
+{
+  "title": "宠物闪卡册",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "label": "01",
+      "slots": [
+        {
+          "id": "card-dualstate",
+          "name": "哈欠惊雷",
+          "engine": "webgl-6layer",
+          "assetBase": "./assets/card-dualstate/",
+          "thumb": "./assets/card-dualstate/thumb.webp"
+        },
+        {
+          "id": "card-multicat",
+          "name": "干饭四天王",
+          "engine": "webgl-orbital",
+          "assetBase": "./assets/card-multicat/",
+          "thumb": "./assets/card-multicat/thumb.webp",
+          "cats": [
+            "cat1",
+            "cat2",
+            "cat3",
+            "cat4"
+          ],
+          "deckScale": 1.072
+        },
+        {
+          "id": "card-single",
+          "name": "星河摆烂大王",
+          "engine": "webgl-orbital",
+          "assetBase": "./assets/card-single/",
+          "thumb": "./assets/card-single/thumb.webp",
+          "cats": [
+            "cat1"
+          ],
+          "deckScale": 1.09
+        },
+        null
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "label": "02",
+      "slots": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

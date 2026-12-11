@@ -82,5 +82,12 @@
     "path": "skills/contract-state-machine",
     "skill_md": "skills/contract-state-machine/SKILL.md",
     "status": "public"
+  },
+  {
+    "name": "pet-3d-holo-card",
+    "display_name": "Pet 3D Holo Card",
+    "path": "skills/pet-3d-holo-card",
+    "skill_md": "skills/pet-3d-holo-card/SKILL.md",
+    "status": "public"
   }
 ]
