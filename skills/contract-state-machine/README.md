@@ -21,8 +21,11 @@ Feed **only** the public April 25, 2022 SEC filing (zero post-signing news) into
 - **Full zero-hindsight blind review report**: Read [`examples/twitter_musk_2022/sample_blind_report.md`](./examples/twitter_musk_2022/sample_blind_report.md), generated in a clean isolated run — independently surfacing Preamble personal binding across 8 core sections, the seller-only $1B termination switch, the ultra-high MAE threshold, personal non-disparagement backfiring into mutual-breach deadlocks, Delaware/New York split-forum stall, Tesla 20% LTV collateral squeeze, and even a real broken internal cross-reference (`Section 5.12`) in the signed SEC agreement.
 
 ```bash
-# Reproduce the worked Twitter–Musk state machine in 1 second (Python 3.10+ stdlib only)
-python scripts/verify_contract_fsm.py --spec examples/twitter_musk_2022/fsm_spec.json
+# Reproduce the worked Twitter–Musk state machine + guard-mutation check in 1 second (Python 3.10+ stdlib only)
+python scripts/verify_contract_fsm.py --spec examples/twitter_musk_2022/fsm_spec.json --mutate-guards
+
+# Export a label-stripped JSON spec for zero-context blind roundtrip verification
+python scripts/verify_contract_fsm.py --spec examples/twitter_musk_2022/fsm_spec.json --strip-for-backtranslation --no-patch
 
 # Verify the sample blind report passes the plain-language delivery gate
 python scripts/lint_report.py --report examples/twitter_musk_2022/sample_blind_report.md
@@ -45,11 +48,11 @@ Example prompt:
 - **Four-Layer Architecture (`L1 -> L4`)**:
   - `scripts/extract_and_lint.py` — L1 baseline extractor & static linter (`.docx` tracked `<w:del>` stripping, `<w:ins>` acceptance, `<w:comment>` extraction, `.htm/.txt/.md`, section indexing, broken cross-reference detection, money/ratio/date anchors, preamble & signature-block personal direct-binding scan).
   - `references/modeling_checklist.md` — L2 8-stage full-lifecycle checklist enforcing Condition / Termination / Remedy separation and an explicit Human Commercial Judgment Zone.
-  - `scripts/verify_contract_fsm.py` — L3 declarative JSON FSM verifier (safe predicate evaluator with zero `eval()`, bounded BFS, complete terminal distribution table, broken-chain deadlock detector, backward fixed-point adversarial lock-in attractor, 0-hit dead-transition check, and inline/`--patch` regression diff).
+  - `scripts/verify_contract_fsm.py` — L3 declarative JSON FSM verifier (safe predicate evaluator with zero `eval()`, bounded BFS, complete terminal distribution table, broken-chain deadlock detector, backward fixed-point adversarial lock-in attractor, 0-hit dead-transition & rule fire/block coverage, single-guard mutation vacuity check via `--mutate-guards`, label-stripped export via `--strip-for-backtranslation` for blind roundtrip reconciliation, and inline/`--patch` regression diff).
   - `scripts/lint_report.py` — L4 plain-language delivery gate blocking leaked rule IDs, `snake_case`/`ALL_CAPS` tokens, unexpanded acronyms, untranslated jargon, and mind-reading phrasing.
 - **Zero Dependencies & Tested**: Python 3.10+ standard library only. Run `python -m unittest discover -s tests -v` from the skill root.
 - **Full Protocol**: See [`SKILL.md`](./SKILL.md) and [`examples/twitter_musk_2022/README.md`](./examples/twitter_musk_2022/README.md).
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE).*
+*Part of [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE).*

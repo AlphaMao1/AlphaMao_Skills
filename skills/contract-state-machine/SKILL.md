@@ -47,12 +47,14 @@ python scripts/extract_and_lint.py <contract_file> --json
 运行确定性验证器：
 
 ```bash
-python scripts/verify_contract_fsm.py --spec <fsm_spec.json>
+python scripts/verify_contract_fsm.py --spec <fsm_spec.json> --mutate-guards
 python scripts/verify_contract_fsm.py --spec <fsm_spec.json> --patch <patch.json> --json
+python scripts/verify_contract_fsm.py --spec <fsm_spec.json> --strip-for-backtranslation --no-patch --output <stripped_fsm.json>
 ```
 
 进入 L4 前必须通过以下强制验证门禁：
-- **零建模死分支**：检查 `dead_transitions`（0 次触发的规则）；修复守卫逻辑缺陷或移除不可达的重复规则，直到每条已建模条款规则均能触发。
+- **零建模死分支与护栏变异自检**：检查 `dead_transitions`（0 次触发的规则），修复守卫逻辑缺陷或移除不可达重复规则，直到每条已建模条款规则均能触发；同时核查 `--mutate-guards` 报告的 `vacuous_guards`（拆掉单个非骨架护栏后终局分布、锁死区与死锁数均无变化的条件），逐一区分“阶段隐含的良性冗余”与“上游漏建状态转移导致的摆设护栏”。
+- **无上下文盲回译核对**：用 `--strip-for-backtranslation --no-patch` 剥离全部 `label`、元数据提示与 `risk_probes`，将纯形式化 JSON 交给**完全未接触过原合同的干净轻量 Subagent**，要求其严格按 `when`/`set`/`actor` 逻辑还原一份按条款号排列的《交易交割与解约规则白话清单》，再由主对话拿该清单与 `clean_baseline.txt` 逐条对账——凡出现原合同未约定的默认豁免/自动流转，或原合同关键但书（`除非`/`但`/`notwithstanding`/`subject to`）在回译中消失的，必须修正状态机后重跑。
 - **逐一核查断链死锁**：每个仍有 `0` 条出边的活跃非终态，要么是真实的合同漏洞（“卡在交易中途既无法推进也无法退出”），要么是建模遗漏——必须对照合同原文分类核实。
 - **审计对手锁死区**：识别 `adversary` 能强迫进入坏终局或死锁且 `self` 没有单方脱身路径的状态（绝不把对手方自愿让步算作脱身路径）。
 - **消除误报**：在报告任何发现之前，对照合同原文逐字核验最短具体见证路径。
@@ -84,6 +86,6 @@ python scripts/lint_report.py --report <report.md>
 
 - `scripts/extract_and_lint.py` — L1 文本抽取与静态校验器（支持 `.txt`、`.md`、`.htm/.html` 及 `.docx` 修订痕/批注）。
 - `references/modeling_checklist.md` — 8 阶段全生命周期建模检查清单、常见对抗模式与 JSON 规格速查。
-- `scripts/verify_contract_fsm.py` — L3 声明式全路径遍历、断链死锁检测、对手锁死区计算与补丁回归引擎。
+- `scripts/verify_contract_fsm.py` — L3 声明式全路径遍历、断链死锁检测、对手锁死区计算、护栏单点变异自检、去标签盲回译导出与补丁回归引擎。
 - `scripts/lint_report.py` — L4 白话交付门禁校验器。
 - `examples/twitter_musk_2022/fsm_spec.json` — 完整公开交易示例规格，复现 `239` 个状态 / `130` 条终局路径 / `88` 个锁死状态 / `40` 条严重失控路径 -> 补丁后降至 `0` / `0`。

@@ -322,6 +322,90 @@ class TestL3VerifyContractFSM(unittest.TestCase):
         with self.assertRaises(l3.SpecValidationError):
             l3.verify_spec_dict(bad_spec)
 
+    def test_guard_mutation_detects_vacuous_vs_effective_guards(self) -> None:
+        spec = {
+            "meta": {"title": "Guard Mutation Test"},
+            "initial_state": {
+                "phase": "REVIEW",
+                "buyer_breach": False,
+                "seller_breach": False,
+                "outcome": "ACTIVE",
+            },
+            "bad_outcomes": ["FORCED_LOSS"],
+            "outcome_labels": {"SAFE_EXIT": "Safe exit", "FORCED_LOSS": "Forced loss"},
+            "transitions": [
+                {
+                    "id": "T_SELLER_BREACH",
+                    "clause": "Sec 4.1",
+                    "actor": "adversary",
+                    "when": {"phase": "REVIEW", "seller_breach": False},
+                    "set": {"seller_breach": True},
+                },
+                {
+                    # buyer_breach never becomes True anywhere -> vacuous guard!
+                    # seller_breach == True IS effective -> removing it lets self exit before seller breaches.
+                    "id": "T_SELF_EXIT",
+                    "clause": "Sec 8.1(d)",
+                    "actor": "self",
+                    "when": {"phase": "REVIEW", "seller_breach": True, "buyer_breach": False},
+                    "set": {"phase": "END", "outcome": "SAFE_EXIT"},
+                },
+                {
+                    "id": "T_ADV_FORCE",
+                    "clause": "Sec 9.9",
+                    "actor": "adversary",
+                    "when": {"phase": "REVIEW", "seller_breach": False},
+                    "set": {"phase": "END", "outcome": "FORCED_LOSS"},
+                },
+            ],
+        }
+        res = l3.verify_spec_dict(spec, mutate_guards=True)
+        gm = res["guard_mutations"]
+        self.assertGreater(gm["tested_guards"], 0)
+        vacuous_pairs = {(g["transition_id"], g["guard"]) for g in gm["vacuous_guards"]}
+        effective_pairs = {(g["transition_id"], g["guard"]) for g in gm["effective_guards"]}
+        self.assertIn(("T_SELF_EXIT", '{"buyer_breach": false}'), vacuous_pairs)
+        self.assertIn(("T_SELF_EXIT", '{"seller_breach": true}'), effective_pairs)
+        # Rule coverage reports both fired and blocked counts
+        cov = {r["id"]: r for r in res["baseline"]["rule_coverage"]}
+        self.assertGreater(cov["T_SELF_EXIT"]["fired_count"], 0)
+        self.assertGreater(cov["T_SELF_EXIT"]["blocked_count"], 0)
+
+    def test_strip_spec_for_backtranslation_cli_and_schema(self) -> None:
+        spec = json.loads(EXAMPLE_SPEC.read_text(encoding="utf-8"))
+        stripped = l3.strip_spec_for_backtranslation(spec, include_patch=False)
+        self.assertNotIn("meta", stripped)
+        self.assertNotIn("risk_probes", stripped)
+        self.assertNotIn("outcome_labels", stripped)
+        self.assertNotIn("patch", stripped)
+        self.assertEqual(stripped["initial_state"], spec["initial_state"])
+        self.assertEqual(len(stripped["transitions"]), len(spec["transitions"]))
+        for tr in stripped["transitions"]:
+            self.assertNotIn("label", tr)
+            self.assertEqual(set(tr.keys()), {"id", "clause", "actor", "when", "set"})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "stripped.json"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "verify_contract_fsm.py"),
+                    "--spec",
+                    str(EXAMPLE_SPEC),
+                    "--strip-for-backtranslation",
+                    "--no-patch",
+                    "--output",
+                    str(out_path),
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            written = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(written, stripped)
+
 
 class TestL4LintReport(unittest.TestCase):
     def test_clean_report_passes(self) -> None:

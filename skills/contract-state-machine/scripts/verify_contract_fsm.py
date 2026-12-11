@@ -7,7 +7,9 @@ Evaluates a declarative JSON contract FSM spec (no eval()) and computes:
   - Complete terminal outcome distribution table
   - Structural broken-chain deadlocks (active states with 0 outgoing transitions)
   - Adversarial lock-in attractor (backward fixed point; never counts adversary concession as escape)
-  - Dead-branch (0-hit transition) self-check
+  - Dead-branch (0-hit transition) self-check & rule block/fire coverage
+  - Single-guard mutation testing (--mutate-guards) to catch vacuous / decorative guards
+  - Label-stripped export (--strip-for-backtranslation) for blind roundtrip verification
   - Named risk probes with shortest concrete witness path from initial_state
   - Before-vs-after patch regression diff (--patch or inline spec.patch)
 """
@@ -368,6 +370,7 @@ def run_fsm(
     }
     adj: dict[tuple[tuple[str, type, Any], ...], list[tuple[dict[str, Any], tuple[tuple[str, type, Any], ...]]]] = {}
     fired: Counter[str] = Counter()
+    blocked: Counter[str] = Counter()
     terminals: list[tuple[tuple[str, type, Any], ...]] = []
     deadlocks: list[tuple[tuple[str, type, Any], ...]] = []
     truncated = False
@@ -397,6 +400,8 @@ def run_fsm(
                     state_of[nsk] = ns
                     parent[nsk] = (sk, tr)
                     q.append(nsk)
+            else:
+                blocked[tr["id"]] += 1
         adj[sk] = edges
         if not edges:
             deadlocks.append(sk)
@@ -449,11 +454,21 @@ def run_fsm(
             })
     outcome_dist.sort(key=lambda x: (-x["count"], x["outcome"]))
 
-    # Dead-branch (0-hit transition) self-check
+    # Dead-branch (0-hit transition) self-check & rule coverage stats
     dead_transitions = [
         {"id": tr["id"], "clause": tr["clause"], "label": tr.get("label") or tr["clause"], "actor": tr["actor"]}
         for tr in transitions
         if fired[tr["id"]] == 0
+    ]
+    rule_coverage = [
+        {
+            "id": tr["id"],
+            "clause": tr["clause"],
+            "actor": tr["actor"],
+            "fired_count": fired[tr["id"]],
+            "blocked_count": blocked[tr["id"]],
+        }
+        for tr in transitions
     ]
 
     # Risk probes with shortest concrete witness path
@@ -496,6 +511,7 @@ def run_fsm(
         "total_rules": len(transitions),
         "fired_rules": len(transitions) - len(dead_transitions),
         "dead_transitions": dead_transitions,
+        "rule_coverage": rule_coverage,
         "outcome_distribution": outcome_dist,
         "lock_in_entry_transitions": [
             {"actor": a, "clause": c, "label": lbl, "edge_count": cnt}
@@ -503,6 +519,177 @@ def run_fsm(
         ],
         "risk_probes": probe_results,
     }
+
+
+def _is_skeleton_predicate(pred: dict[str, Any], skip_fields: set[str]) -> bool:
+    """Return True if a sub-predicate only constrains lifecycle skeleton fields (e.g. phase/outcome)."""
+    if len(pred) != 1:
+        return False
+    key, val = next(iter(pred.items()))
+    if key in skip_fields:
+        return True
+    if key in FIELD_OPS and isinstance(val, list) and len(val) == 2 and val[0] in skip_fields:
+        return True
+    return False
+
+
+def _iter_guard_mutations(
+    when: dict[str, Any],
+    skip_fields: set[str],
+) -> list[tuple[str, dict[str, Any]]]:
+    """Generate single-guard removal mutations for all non-skeleton conjuncts in `when`."""
+    mutations: list[tuple[str, dict[str, Any]]] = []
+    for key, val in when.items():
+        if key in skip_fields:
+            continue
+        if key in FIELD_OPS and isinstance(val, list) and len(val) == 2 and val[0] in skip_fields:
+            continue
+        if key == "and" and isinstance(val, list):
+            for idx, sub in enumerate(val):
+                if isinstance(sub, dict) and _is_skeleton_predicate(sub, skip_fields):
+                    continue
+                remaining = [item for j, item in enumerate(val) if j != idx]
+                mutated = dict(when)
+                if remaining:
+                    mutated["and"] = remaining
+                else:
+                    mutated.pop("and", None)
+                desc = json.dumps(sub, ensure_ascii=False, sort_keys=True)
+                mutations.append((desc, mutated))
+            continue
+        mutated = {k: v for k, v in when.items() if k != key}
+        desc = json.dumps({key: val}, ensure_ascii=False, sort_keys=True)
+        mutations.append((desc, mutated))
+    return mutations
+
+
+def run_guard_mutation_analysis(
+    spec: dict[str, Any],
+    transitions: list[dict[str, Any]],
+    baseline: dict[str, Any],
+    *,
+    outcome_field: str,
+    active_outcome: Any,
+    max_states: int = 50000,
+    max_mutations: int = 200,
+    skip_fields: set[str] | None = None,
+) -> dict[str, Any]:
+    """Single-guard removal mutation testing (Vacuity Check).
+
+    Removes one non-skeleton guard conjunct at a time and re-runs BFS.
+    If removing a guard causes zero change across terminal outcome distribution,
+    adversary lock-in count, and deadlock count, it is flagged as a vacuous guard.
+    """
+    skip = set(skip_fields) if skip_fields is not None else {"phase", outcome_field}
+    dead_ids = {d["id"] for d in baseline["dead_transitions"]}
+    base_outcomes = {row["outcome"]: row["count"] for row in baseline["outcome_distribution"]}
+    base_lock = baseline["adversary_lock_in_count"]
+    base_deadlocks = baseline["deadlock_count"]
+    base_bad = baseline["bad_terminal_count"]
+
+    tested = 0
+    truncated = False
+    vacuous_guards: list[dict[str, Any]] = []
+    effective_guards: list[dict[str, Any]] = []
+
+    for idx, tr in enumerate(transitions):
+        if tr["id"] in dead_ids:
+            continue
+        for guard_desc, mutated_when in _iter_guard_mutations(tr["when"], skip):
+            if tested >= max_mutations:
+                truncated = True
+                break
+            tested += 1
+            mut_tr = dict(tr)
+            mut_tr["when"] = mutated_when
+            mut_transitions = list(transitions)
+            mut_transitions[idx] = mut_tr
+
+            mut_res = run_fsm(
+                spec,
+                mut_transitions,
+                outcome_field=outcome_field,
+                active_outcome=active_outcome,
+                max_states=max_states,
+            )
+            mut_outcomes = {row["outcome"]: row["count"] for row in mut_res["outcome_distribution"]}
+            outcome_changed = mut_outcomes != base_outcomes
+            lock_delta = mut_res["adversary_lock_in_count"] - base_lock
+            deadlock_delta = mut_res["deadlock_count"] - base_deadlocks
+            bad_delta = mut_res["bad_terminal_count"] - base_bad
+            states_delta = mut_res["reachable_states"] - baseline["reachable_states"]
+
+            entry = {
+                "transition_id": tr["id"],
+                "clause": tr["clause"],
+                "actor": tr["actor"],
+                "guard": guard_desc,
+                "outcome_changed": outcome_changed,
+                "lock_in_delta": lock_delta,
+                "bad_terminal_delta": bad_delta,
+                "deadlock_delta": deadlock_delta,
+                "reachable_states_delta": states_delta,
+            }
+            if not outcome_changed and lock_delta == 0 and deadlock_delta == 0:
+                vacuous_guards.append(entry)
+            else:
+                effective_guards.append(entry)
+        if truncated:
+            break
+
+    return {
+        "tested_guards": tested,
+        "truncated": truncated,
+        "skipped_skeleton_fields": sorted(skip),
+        "vacuous_count": len(vacuous_guards),
+        "effective_count": len(effective_guards),
+        "vacuous_guards": vacuous_guards,
+        "effective_guards": effective_guards,
+    }
+
+
+def strip_spec_for_backtranslation(
+    spec: dict[str, Any],
+    *,
+    include_patch: bool = False,
+) -> dict[str, Any]:
+    """Strip all prose labels, metadata hints, and risk probes for blind roundtrip verification.
+
+    Feed the returned JSON into a fresh zero-context subagent that has NEVER seen the
+    source contract, ask it to translate the state transitions back into plain-language
+    deal rules, then reconcile those rules against the clean contract baseline.
+    """
+    info = validate_spec(spec)
+    outcome_field = info["outcome_field"]
+    active_outcome = info["active_outcome"]
+
+    def _strip_transition(tr: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "id": tr["id"],
+            "clause": tr["clause"],
+            "actor": tr["actor"],
+            "when": tr["when"],
+            "set": tr["set"],
+        }
+
+    stripped: dict[str, Any] = {
+        "schema": {
+            "outcome_field": outcome_field,
+            "active_outcome": active_outcome,
+            "terminal_outcomes": sorted(spec["outcome_labels"].keys()),
+            "bad_outcomes": list(spec["bad_outcomes"]),
+        },
+        "initial_state": dict(spec["initial_state"]),
+        "transitions": [_strip_transition(tr) for tr in spec["transitions"]],
+    }
+    if include_patch and isinstance(spec.get("patch"), dict):
+        p = spec["patch"]
+        stripped["patch"] = {
+            "disable_ids": list(p.get("disable_ids", [])),
+            "replace_transitions": [_strip_transition(tr) for tr in p.get("replace_transitions", [])],
+            "add_transitions": [_strip_transition(tr) for tr in p.get("add_transitions", [])],
+        }
+    return stripped
 
 
 def build_patch_diff(before: dict[str, Any], after: dict[str, Any], description: str = "") -> dict[str, Any]:
@@ -607,6 +794,24 @@ def format_human_output(spec: dict[str, Any], result: dict[str, Any]) -> str:
             if p["shortest_path"]:
                 lines.append(f"      Shortest path: {_format_witness(p['shortest_path'])}")
 
+    if "guard_mutations" in result:
+        gm = result["guard_mutations"]
+        lines.extend([
+            "\n" + "-" * 76,
+            "  Guard Mutation Self-Check (Vacuity Detection)",
+            "-" * 76,
+            f"Tested Non-Skeleton Guards : {gm['tested_guards']}" + (" (truncated)" if gm["truncated"] else ""),
+            f"Effective Guards           : {gm['effective_count']}",
+            f"Vacuous (No-Op) Guards     : {gm['vacuous_count']}",
+        ])
+        if gm["vacuous_guards"]:
+            lines.append("\n[Vacuous Guards (Removing Guard Changed 0 Outcomes, 0 Lock-In States, 0 Deadlocks)]")
+            for vg in gm["vacuous_guards"][:15]:
+                lines.append(
+                    f"  - {vg['transition_id']} ({vg['clause']}, {ACTOR_DISPLAY.get(vg['actor'], vg['actor'])}) "
+                    f"guard={vg['guard']} [states delta: {vg['reachable_states_delta']:+d}]"
+                )
+
     if "patched" in result and "regression" in result:
         pat = result["patched"]
         reg = result["regression"]
@@ -637,6 +842,8 @@ def verify_spec_dict(
     external_patch: dict[str, Any] | None = None,
     apply_inline_patch: bool = True,
     max_states: int = 50000,
+    mutate_guards: bool = False,
+    max_mutations: int = 200,
 ) -> dict[str, Any]:
     info = validate_spec(spec)
     outcome_field = info["outcome_field"]
@@ -654,6 +861,17 @@ def verify_spec_dict(
         "meta": spec["meta"],
         "baseline": baseline,
     }
+
+    if mutate_guards:
+        output["guard_mutations"] = run_guard_mutation_analysis(
+            spec,
+            spec["transitions"],
+            baseline,
+            outcome_field=outcome_field,
+            active_outcome=active_outcome,
+            max_states=max_states,
+            max_mutations=max_mutations,
+        )
 
     patch_obj = external_patch if external_patch is not None else (spec.get("patch") if apply_inline_patch else None)
     if patch_obj is not None:
@@ -689,6 +907,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--patch", help="Optional path to external patch JSON (overrides inline spec.patch)")
     parser.add_argument("--no-patch", action="store_true", help="Skip inline spec.patch regression run")
     parser.add_argument("--max-states", type=int, default=50000, help="BFS state exploration cap (default: 50000)")
+    parser.add_argument(
+        "--mutate-guards",
+        action="store_true",
+        help="Run single-guard removal mutation tests to detect vacuous/decorative guards",
+    )
+    parser.add_argument(
+        "--max-mutations",
+        type=int,
+        default=200,
+        help="Max guard mutations to run with --mutate-guards (default: 200)",
+    )
+    parser.add_argument(
+        "--strip-for-backtranslation",
+        action="store_true",
+        help="Export label-stripped JSON spec for zero-context blind roundtrip verification",
+    )
+    parser.add_argument(
+        "--output",
+        help="Optional file path to write output (useful with --strip-for-backtranslation or --json)",
+    )
     parser.add_argument("--json", action="store_true", help="Emit structured JSON output")
     args = parser.parse_args(argv)
 
@@ -699,6 +937,14 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        if args.strip_for_backtranslation:
+            stripped = strip_spec_for_backtranslation(spec, include_patch=not args.no_patch and "patch" in spec)
+            rendered = json.dumps(stripped, ensure_ascii=False, indent=2)
+            if args.output:
+                Path(args.output).resolve().write_text(rendered + "\n", encoding="utf-8")
+            else:
+                print(rendered)
+            return 0
         ext_patch = None
         if args.patch:
             patch_path = Path(args.patch).resolve()
@@ -711,15 +957,18 @@ def main(argv: list[str] | None = None) -> int:
             external_patch=ext_patch,
             apply_inline_patch=not args.no_patch,
             max_states=args.max_states,
+            mutate_guards=args.mutate_guards,
+            max_mutations=args.max_mutations,
         )
     except (json.JSONDecodeError, SpecValidationError) as exc:
         print(f"Validation error: {exc}", file=sys.stderr)
         return 2
 
-    if args.json:
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+    rendered = json.dumps(result, ensure_ascii=False, indent=2) if args.json else format_human_output(spec, result)
+    if args.output:
+        Path(args.output).resolve().write_text(rendered + "\n", encoding="utf-8")
     else:
-        print(format_human_output(spec, result))
+        print(rendered)
     return 0
 
 

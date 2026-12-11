@@ -21,8 +21,11 @@
 - **完整零剧透盲测实跑报告**：直接查看 [`examples/twitter_musk_2022/sample_blind_report.md`](./examples/twitter_musk_2022/sample_blind_report.md)——在独立干净上下文下直接跑出的完整中文交付报告，精准挖出前言直签刺穿壳公司、10 亿美元分手费开关单边归卖方、第 7.2 条重大不利变化超高门槛、第 6.8 条禁贬损反杀第 8.1 条并形成 6 处双方互违断链死锁、特拉华 vs 纽约双法院撕裂、特斯拉 20% 质押率补仓挤压，甚至顺手抓出原版 SEC 协议里真实的失效条款引用 `Section 5.12`。
 
 ```bash
-# 1 秒复现马斯克收购推特全生命周期状态机与补丁回归（仅需 Python 3.10+ 标准库）
-python scripts/verify_contract_fsm.py --spec examples/twitter_musk_2022/fsm_spec.json
+# 1 秒复现马斯克收购推特全生命周期状态机、护栏单点变异自检与补丁回归（仅需 Python 3.10+ 标准库）
+python scripts/verify_contract_fsm.py --spec examples/twitter_musk_2022/fsm_spec.json --mutate-guards
+
+# 导出剥离自然语言标签的纯逻辑 JSON，用于无上下文盲回译对账
+python scripts/verify_contract_fsm.py --spec examples/twitter_musk_2022/fsm_spec.json --strip-for-backtranslation --no-patch
 
 # 验证样例盲测报告通过人话交付门禁
 python scripts/lint_report.py --report examples/twitter_musk_2022/sample_blind_report.md
@@ -45,11 +48,11 @@ npx skills add AlphaMao1/AlphaMao_Skills --skill contract-state-machine
 - **四层确定性流水线（`L1 -> L4`）**：
   - `scripts/extract_and_lint.py` — L1 静态清洗与校验（支持 `.docx` 去除 `<w:del>`、保留 `<w:ins>`、抽取 `<w:comment>`，兼容 `.htm/.txt/.md`；校验条款编号、断裂引用、金额/比例/日期锚点、空白占位符与前言/签署页个人直签范围）。
   - `references/modeling_checklist.md` — L2 八阶段全生命周期抽取清单，强制拆分交割条件 / 解约权 / 违约救济，并单列人工商业决策区。
-  - `scripts/verify_contract_fsm.py` — L3 声明式 JSON 状态机校验引擎（零 `eval()` 安全求值、有界 BFS、全终局分布表、结构性断链死锁检测、反向不动点对手锁死区吸引子、0 命中死分支自检与 `--patch` 回归对比）。
+  - `scripts/verify_contract_fsm.py` — L3 声明式 JSON 状态机校验引擎（零 `eval()` 安全求值、有界 BFS、全终局分布表、结构性断链死锁检测、反向不动点对手锁死区吸引子、0 命中死分支与规则触发/拦截覆盖统计、`--mutate-guards` 护栏单点变异空洞性自检、`--strip-for-backtranslation` 去标签盲回译导出，以及 `--patch` 回归对比）。
   - `scripts/lint_report.py` — L4 人话交付门禁，自动拦截裸露规则编号、`snake_case`/全大写枚举、未展开英文缩写、未翻译生涩黑话及主观心理揣测。
 - **零第三方依赖 + 单元测试**：纯 Python 3.10+ 标准库，在 Skill 根目录运行 `python -m unittest discover -s tests -v` 即可全量自检。
 - **完整协议**：详见 [`SKILL.md`](./SKILL.md) 与 [`examples/twitter_musk_2022/README.md`](./examples/twitter_musk_2022/README.md)。
 
 ---
 
-*隶属 [AlphaMao_Skills](../../README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE)。*
+*隶属 [AlphaMao_Skills](https://github.com/AlphaMao1/AlphaMao_Skills/blob/main/README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE)。*
