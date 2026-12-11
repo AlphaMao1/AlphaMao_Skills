@@ -7,7 +7,7 @@
       "slots": [
         {
           "id": "card2",
-          "name": "一念萌煞",
+          "name": "哈欠惊雷",
           "engine": "webgl-6layer",
           "assetBase": "./assets/",
           "thumb": "./assets/thumb_card2.jpg"

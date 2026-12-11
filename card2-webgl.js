@@ -176,7 +176,7 @@ function makeAcrylicSlab(cardName, sharedU) {
 
   ctx.fillStyle = '#fff9ee';
   ctx.font = '700 58px "Noto Serif SC", "Microsoft YaHei", serif';
-  ctx.fillText(cardName || '一念萌煞', 46, 118);
+  ctx.fillText(cardName || '哈欠惊雷', 46, 118);
 
   ctx.strokeStyle = 'rgba(231,198,124,0.38)';
   ctx.lineWidth = 2;
@@ -238,8 +238,10 @@ function makeAcrylicSlab(cardName, sharedU) {
 
 const BASE_VERT = /* glsl */ `
 varying vec2 vUv;
+varying vec3 vLocalPos;
 void main() {
   vUv = uv;
+  vLocalPos = position;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }
 `;
@@ -261,12 +263,18 @@ void main() {
 const SHRINE_FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
+varying vec3 vLocalPos;
 uniform sampler2D tSun;
 uniform sampler2D tStorm;
+uniform sampler2D tNormal;
 uniform float uProgress;
 uniform float uTime;
 uniform float uFoil;
 uniform vec3 uViewDir;
+uniform vec3 uLightPos;
+
+vec3 spectrum(float t) { return 0.54 + 0.46 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); }
+
 void main() {
   float w = smoothstep(0.20, 0.80, uProgress);
   vec4 cSun = texture2D(tSun, vUv);
@@ -276,17 +284,32 @@ void main() {
   vec3 premul = mix(cSun.rgb * cSun.a, cSt.rgb * cSt.a, w);
   vec3 col = premul / max(a, 0.001);
 
+  // Decode 1:1 NB3 Tangent-Space Normal Map for real-time 3D relief lighting on Torii, Pagoda & floating rocks!
+  vec3 nTex = texture2D(tNormal, vUv).rgb * 2.0 - 1.0;
+  vec3 N = normalize(vec3(nTex.x * 1.45, nTex.y * 1.45, max(nTex.z, 0.25)));
+  float bevelSlope = clamp(length(N.xy) * 1.5, 0.0, 1.0);
+
+  vec3 L = normalize(uLightPos - vLocalPos);
+  vec3 V = normalize(uViewDir);
+  vec3 H = normalize(L + V);
+  float cone = exp(-pow(length(uLightPos.xy - vLocalPos.xy) / 3.8, 2.0));
+  float NdotL = max(dot(N, L), 0.0);
+  float NdotH = max(dot(N, H), 0.0);
+
   vec3 sunAtmo = vec3(1.00, 0.84, 0.66);
   vec3 stormAtmo = vec3(0.20, 0.16, 0.36);
   float lowerMist = smoothstep(0.76, 0.56, vUv.y) * 0.22;
-  col = mix(col, mix(sunAtmo, stormAtmo, w), 0.11 + lowerMist * (1.0 - w * 0.45));
+  col = mix(col, mix(sunAtmo, stormAtmo, w), 0.10 + lowerMist * (1.0 - w * 0.45));
+
+  // Directional normal-mapped relief lighting (warm golden sunset in Sun <-> electric crimson-violet in Storm!)
+  col *= 0.84 + 0.30 * NdotL * (0.45 + 0.75 * cone);
+  vec3 specCol = mix(vec3(1.0, 0.90, 0.58), vec3(1.0, 0.46, 0.78), w);
+  vec3 prism = spectrum(vUv.x * 1.4 - vUv.y * 0.9 + uViewDir.x * 2.6 + bevelSlope * 0.6);
+  col += mix(specCol, prism, 0.42) * pow(NdotH, 26.0) * (0.35 + 0.95 * bevelSlope) * (0.40 + 0.85 * cone) * uFoil;
 
   float glowMask = smoothstep(0.68, 0.96, max(cSt.r, max(cSt.g, cSt.b))) * w;
-  col += vec3(1.0, 0.78, 0.34) * glowMask * (0.16 + 0.14 * sin(uTime * 5.2 + vUv.x * 12.0));
+  col += vec3(1.0, 0.78, 0.34) * glowMask * (0.18 + 0.16 * sin(uTime * 5.2 + vUv.x * 12.0));
 
-  float sheen = pow(max(0.0, sin((vUv.x * 1.1 - vUv.y * 0.5 + uViewDir.x * 2.2) * 6.28318)), 14.0);
-  vec3 tint = mix(vec3(1.0, 0.88, 0.62), vec3(0.74, 0.78, 1.15), w);
-  col += tint * sheen * 0.16 * uFoil;
   gl_FragColor = vec4(col, a);
   #include <colorspace_fragment>
 }
@@ -327,15 +350,19 @@ void main() {
 }
 `;
 
+// === FULL POKEMON SECRET-RARE / COSMOS / RADIANT MULTI-PATTERN HOLOGRAPHY (SUN <-> STORM DUAL-PALETTE!) ===
 const FOIL_AND_STARS_FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
+varying vec3 vLocalPos;
 uniform float uProgress;
 uniform float uTime;
 uniform float uFoil;
 uniform vec3 uViewDir;
+uniform vec3 uLightPos;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+vec2 hash2(vec2 p) { return vec2(hash(p), hash(p + vec2(41.7, 19.3))); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
@@ -345,32 +372,62 @@ float noise(vec2 p) {
     f.y
   );
 }
-vec3 spectrum(float t) { return 0.56 + 0.44 * cos(6.28318 * (t + vec3(0.0, 0.32, 0.66))); }
+vec3 spectrum(float t) { return 0.54 + 0.46 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); }
 
 void main() {
   if (uFoil < 0.01) discard;
-  float n = noise(vUv * 1.75 + uViewDir.xy * 2.2);
-  float wave = 0.5 + 0.5 * sin((vUv.x * 0.848 - vUv.y * 0.530 + uViewDir.x * 2.4) * 3.45 + 6.0 * n);
-  float sweep = pow(wave, 18.0);
-  vec3 sunFoil = mix(vec3(1.0, 0.84, 0.52), spectrum(wave * 0.72 + uViewDir.x * 0.45), 0.42);
-  vec3 stormFoil = mix(vec3(0.68, 0.62, 1.0), spectrum(wave * 0.85 + uViewDir.x * 0.55), 0.65);
-  vec3 foilCol = mix(sunFoil, stormFoil, smoothstep(0.25, 0.80, uProgress)) * sweep * 0.032;
+  float stW = smoothstep(0.25, 0.80, uProgress);
+  float flashSpot = exp(-pow(length(uLightPos.xy - vLocalPos.xy) / 3.9, 2.0));
 
-  vec2 q = vUv * vec2(96.0, 128.0);
-  vec2 id = floor(q), f = fract(q) - 0.5;
-  float seed = hash(id);
-  float dotMask = 1.0 - smoothstep(0.03, 0.14, length(f));
-  float crossMask = (1.0 - smoothstep(0.012, 0.042, min(abs(f.x), abs(f.y))))
-                  * (1.0 - smoothstep(0.11, 0.25, max(abs(f.x), abs(f.y))));
-  float blink = pow(0.5 + 0.5 * sin(uTime * 1.9 + seed * 31.0 + uViewDir.x * 26.0 + uViewDir.y * 10.0), 8.0);
-  float starMask = max(dotMask, crossMask * 0.68) * step(0.965, seed) * blink;
-  vec3 starTint = mix(vec3(1.0, 0.90, 0.62), vec3(0.90, 0.96, 1.25), smoothstep(0.35, 0.85, uProgress));
-  vec3 starCol = starTint * starMask * 0.48;
+  // 1. Dual-Wave Prismatic Rainbow Sweep + 45° Diamond-Weave Etched Foil + Sunburst Micro-Lines
+  float n = noise(vUv * 2.2 + uViewDir.xy * 1.9);
+  float phaseA = (vUv.x * 0.90 - vUv.y * 0.65 + uViewDir.x * 2.4 + uViewDir.y * 0.85) * 2.5 + n * 1.7;
+  float phaseB = (vUv.x * 0.58 + vUv.y * 0.94 - uViewDir.x * 2.0 + uViewDir.y * 1.0) * 2.1 - n * 1.3;
+  float bandA = pow(0.5 + 0.5 * sin(phaseA * 3.14159), 5.0);
+  float bandB = pow(0.5 + 0.5 * sin(phaseB * 3.14159), 6.5) * 0.68;
 
-  vec3 total = (foilCol + starCol) * uFoil;
+  vec2 dUv = vUv * vec2(26.0, 35.0);
+  float diag1 = abs(fract(dUv.x + dUv.y) - 0.5);
+  float diag2 = abs(fract(dUv.x - dUv.y) - 0.5);
+  float diamondEtch = smoothstep(0.08, 0.0, min(diag1, diag2)) * 0.62 + 0.38;
+  float microLine = 0.68 + 0.32 * sin((vUv.x * 1.1 - vUv.y * 0.8) * 240.0 + uViewDir.x * 18.0);
+
+  vec3 sunTint = mix(vec3(1.0, 0.84, 0.52), spectrum(phaseA * 0.55 + uViewDir.x * 0.5), 0.72);
+  vec3 stormTint = mix(vec3(0.85, 0.32, 1.0), spectrum(phaseA * 0.62 + uViewDir.x * 0.6 + 0.35), 0.80);
+  vec3 prismA = mix(sunTint, stormTint, stW);
+  vec3 prismB = spectrum(phaseB * 0.60 - uViewDir.y * 0.5 + 0.45);
+  // Subtle lower gain on bright sunlit clouds, blazing rich contrast on dark storm clouds!
+  float moodGain = mix(0.075, 0.145, stW);
+  vec3 rainbowSweep = (prismA * bandA + prismB * bandB) * diamondEtch * microLine * (moodGain + 0.10 * flashSpot);
+
+  // 2. Multi-Scale Pokemon Cosmos Holo Orbs, Concentric Rainbow Rings & Crisp 4/8-Point Diamond Cross-Flares
+  vec3 cosmosCol = vec3(0.0);
+  vec2 g1 = vUv * vec2(7.5, 10.0);
+  vec2 id1 = floor(g1), f1 = fract(g1) - 0.5;
+  vec2 rnd1 = hash2(id1);
+  float d1 = length(f1 - (rnd1 - 0.5) * 0.52);
+  float blink1 = pow(0.5 + 0.5 * sin(uViewDir.x * 11.0 + uViewDir.y * 8.0 + rnd1.x * 28.0 + uTime * 1.1), 3.8);
+  float orb1 = smoothstep(0.25, 0.04, d1) * 0.30;
+  float ring1 = exp(-pow((d1 - 0.21) * 24.0, 2.0)) * 0.48;
+  cosmosCol += spectrum(rnd1.y + uViewDir.x * 0.9 + d1 * 1.3) * (orb1 + ring1) * blink1 * step(0.48, rnd1.x) * mix(0.28, 0.52, stW);
+
+  vec2 g2 = vUv * vec2(17.0, 23.0);
+  vec2 id2 = floor(g2), f2 = fract(g2) - 0.5;
+  vec2 rnd2 = hash2(id2 + 13.7);
+  vec2 p2 = f2 - (rnd2 - 0.5) * 0.45;
+  float d2 = length(p2);
+  float blink2 = pow(0.5 + 0.5 * sin(uViewDir.x * 18.0 - uViewDir.y * 12.0 + rnd2.x * 41.0 + uTime * 1.6), 5.0);
+  float core2 = 1.0 - smoothstep(0.02, 0.14, d2);
+  float cross2 = (1.0 - smoothstep(0.008, 0.036, min(abs(p2.x), abs(p2.y))))
+               * (1.0 - smoothstep(0.08, 0.34, max(abs(p2.x), abs(p2.y))));
+  float flare2 = max(core2, cross2 * 0.95) * blink2 * step(0.68, rnd2.x);
+  vec3 flareTint2 = mix(vec3(1.0, 0.95, 0.82), spectrum(rnd2.y + uViewDir.x * 1.1), 0.72);
+  cosmosCol += flareTint2 * flare2 * mix(0.38, 0.68, stW);
+
+  vec3 total = (rainbowSweep + cosmosCol) * uFoil;
   float mx = max(total.r, max(total.g, total.b));
-  if (mx < 0.002) discard;
-  gl_FragColor = vec4(total, clamp(mx * 3.0, 0.0, 1.0));
+  if (mx < 0.003) discard;
+  gl_FragColor = vec4(total, clamp(mx * 2.5, 0.0, 1.0));
   #include <colorspace_fragment>
 }
 `;
@@ -466,8 +523,8 @@ void main() {
   float vertFade = smoothstep(0.02, 0.12, vUv.y) * smoothstep(0.98, 0.88, vUv.y);
   float flow = 0.92 + 0.16 * sin(vUv.x * 26.0 - uTime * 12.0);
 
-  vec3 col = clean * (1.22 * flow + 0.18 * uFoil) * tb * shootMask * rightFade * vertFade;
-  float a = clamp(max(col.r, max(col.g, col.b)) * 1.8, 0.0, 1.0);
+  vec3 col = clean * (0.42 * flow + 0.08 * uFoil) * tb * shootMask * rightFade * vertFade;
+  float a = clamp(max(col.r, max(col.g, col.b)) * 1.5, 0.0, 1.0);
   if (a < 0.015) discard;
   gl_FragColor = vec4(col, a);
   #include <colorspace_fragment>
@@ -490,19 +547,138 @@ void main() {
 }
 `;
 
+// UNCLIPPED BREAK-FRAME DRAGON-BREATH THUNDER BLAST (BLASTS RIGHT OUT PAST THE GOLDEN CARD BEZEL!)
+const THUNDER_POPOUT_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tPop;
+uniform float uProgress;
+uniform float uTime;
+uniform float uFoil;
+void main() {
+  float tb = smoothstep(0.72, 0.99, uProgress);
+  if (tb < 0.01) discard;
+  vec3 tex = texture2D(tPop, vUv).rgb;
+  vec3 clean = max(tex - vec3(0.03), vec3(0.0)) / 0.97;
+  float peak = max(clean.r, max(clean.g, clean.b));
+  if (peak < 0.012) discard;
+
+  // Dynamic roaring outward strike sweep from cat's mouth (u=0.22) blasting right past card frame (u=0.95)!
+  float reach = 0.25 + tb * 0.82;
+  float strike = smoothstep(reach + 0.14, reach - 0.12, vUv.x);
+  float crackle = 0.90 + 0.18 * sin(vUv.x * 32.0 - uTime * 16.0) * sin(vUv.y * 18.0 + uTime * 11.0);
+
+  vec3 col = clean * (1.06 * crackle + 0.14 * uFoil) * tb * strike;
+  float a = clamp(max(col.r, max(col.g, col.b)) * 1.7, 0.0, 1.0);
+  if (a < 0.015) discard;
+  gl_FragColor = vec4(col, a);
+  #include <colorspace_fragment>
+}
+`;
+
+// SCULPTED 4-CORNER 24K GOLD CLOUD-DRAGON & THUNDER-FRET BREAK-FRAME BRACKETS (SUN <-> ELECTRIFIED STORM!)
+const CORNERS_PBR_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+varying vec3 vLocalPos;
+uniform sampler2D tAlbedo;
+uniform sampler2D tNormal;
+uniform vec3 uLightPos;
+uniform vec3 uViewDir;
+uniform float uProgress;
+uniform float uTime;
+uniform float uFoil;
+
+vec3 spectrum(float t) { return 0.55 + 0.45 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); }
+
+void main() {
+  vec4 base = texture2D(tAlbedo, vUv);
+  if (base.a < 0.03) discard;
+  vec3 albedo = base.rgb;
+
+  vec3 nTex = texture2D(tNormal, vUv).rgb * 2.0 - 1.0;
+  vec3 N = normalize(vec3(nTex.x * 1.45, nTex.y * 1.45, max(nTex.z, 0.25)));
+  vec3 L = normalize(uLightPos - vLocalPos);
+  vec3 V = normalize(uViewDir);
+  vec3 H = normalize(L + V);
+
+  float stW = smoothstep(0.35, 0.85, uProgress);
+  float cone = exp(-pow(length(uLightPos.xy - vLocalPos.xy) / 4.2, 2.0));
+  float NdotL = max(dot(N, L), 0.0);
+  float NdotH = max(dot(N, H), 0.0);
+  float spec = pow(NdotH, 30.0);
+
+  // Detect ruby-amethyst cabochon gems (high R & B relative to G) -> ignite in storm mode!
+  float gemMask = smoothstep(0.10, 0.35, albedo.r - albedo.g) * smoothstep(0.08, 0.35, albedo.b + 0.15 - albedo.g);
+  vec3 prism = spectrum(vUv.x * 1.2 - vUv.y * 0.9 + uViewDir.x * 2.6 + N.x);
+
+  vec3 col = albedo * (0.76 + 0.48 * NdotL * (0.45 + 0.80 * cone));
+  col += mix(vec3(1.0, 0.90, 0.56), prism, 0.45) * spec * (0.50 + 1.05 * cone) * (0.8 + 0.3 * uFoil);
+  // Electrified crimson-violet storm pulse on ruby cabochons & thunder-fret edges!
+  float pulse = 0.80 + 0.25 * sin(uTime * 6.5 + vUv.y * 10.0);
+  col += vec3(1.0, 0.22, 0.48) * gemMask * stW * 0.65 * pulse;
+  col += vec3(0.75, 0.35, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 2.5) * stW * 0.30;
+
+  gl_FragColor = vec4(col, base.a);
+  #include <colorspace_fragment>
+}
+`;
+
+// === AUTHENTIC POKEMON FULL-CARD LAMINATED HOLO OVERLAY (SWEEPS CLEANLY OVER CAT TOO, STENCILED INSIDE BEZEL!) ===
 const CLEARCOAT_FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
+varying vec3 vLocalPos;
+uniform float uTime;
+uniform float uProgress;
 uniform float uFoil;
 uniform vec3 uViewDir;
+uniform vec3 uLightPos;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+vec2 hash2(vec2 p) { return vec2(hash(p), hash(p + vec2(37.1, 17.9))); }
+vec3 spectrum(float t) { return 0.54 + 0.46 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); }
+
 void main() {
-  float diag = vUv.x * 0.78 - vUv.y * 0.52 + uViewDir.x * 1.35 + uViewDir.y * 0.45;
-  float glint = exp(-pow((diag - 0.12) * 20.0, 2.0)) * 0.032
-              + exp(-pow((diag + 0.28) * 32.0, 2.0)) * 0.015;
-  vec3 col = vec3(1.0, 0.97, 0.92) * glint * uFoil;
-  float a = clamp(max(col.r, max(col.g, col.b)) * 3.0, 0.0, 1.0);
-  if (a < 0.006) discard;
-  gl_FragColor = vec4(col, a);
+  if (uFoil < 0.01) discard;
+  float stW = smoothstep(0.25, 0.80, uProgress);
+
+  float diag = vUv.x * 0.82 - vUv.y * 0.56 + uViewDir.x * 1.55 + uViewDir.y * 0.52;
+  float beamMain = exp(-pow((diag - 0.08) * 5.4, 2.0));
+  float beamSub  = exp(-pow((diag + 0.34) * 8.8, 2.0)) * 0.52;
+  float flashCone = exp(-pow(length(uLightPos.xy - vLocalPos.xy) / 3.2, 2.0));
+
+  float fineLinesA = 0.55 + 0.45 * sin((vUv.x * 0.95 + vUv.y * 1.15) * 195.0 + uViewDir.x * 16.0);
+  float fineLinesB = 0.55 + 0.45 * sin((vUv.x * 0.95 - vUv.y * 1.15) * 195.0 - uViewDir.y * 16.0);
+  float foilGrain = mix(fineLinesA, fineLinesB, 0.5);
+
+  vec3 prism = spectrum(diag * 1.65 + uViewDir.x * 0.75 + vUv.y * 0.35 + stW * 0.25);
+  float overGain = mix(0.115, 0.155, stW);
+  vec3 holoSheet = prism * (beamMain * overGain + beamSub * overGain * 0.65) * foilGrain;
+  vec3 flashHolo = spectrum(length(uLightPos.xy - vLocalPos.xy) * 0.45 + uViewDir.x * 1.1)
+                 * flashCone * foilGrain * 0.055;
+
+  float glossSharp = exp(-pow((diag - 0.10) * 17.0, 2.0)) * 0.088
+                   + exp(-pow((diag + 0.32) * 28.0, 2.0)) * 0.042;
+  vec3 glossCol = vec3(1.0, 0.98, 0.94) * glossSharp;
+
+  vec2 g = vUv * vec2(12.0, 16.0);
+  vec2 id = floor(g), f = fract(g) - 0.5;
+  vec2 rnd = hash2(id + 5.3);
+  vec2 p = f - (rnd - 0.5) * 0.44;
+  float d = length(p);
+  float sweepGate = clamp(beamMain * 1.2 + beamSub + flashCone * 0.85, 0.16, 1.0);
+  float blink = pow(0.5 + 0.5 * sin(uViewDir.x * 16.0 + uViewDir.y * 10.0 + rnd.x * 37.0 + uTime * 1.5), 5.5);
+  float ring = exp(-pow((d - 0.19) * 26.0, 2.0)) * 0.28 * step(0.70, rnd.y);
+  float star = (1.0 - smoothstep(0.008, 0.030, min(abs(p.x), abs(p.y))))
+             * (1.0 - smoothstep(0.07, 0.28, max(abs(p.x), abs(p.y)))) * step(0.78, rnd.x);
+  vec3 overSpark = mix(vec3(1.0, 0.98, 0.90), spectrum(rnd.y + uViewDir.x * 1.1), 0.72)
+                 * (ring + star) * blink * sweepGate * 0.38;
+
+  vec3 col = (holoSheet + flashHolo + glossCol + overSpark) * uFoil;
+  float mx = max(col.r, max(col.g, col.b));
+  if (mx < 0.004) discard;
+  gl_FragColor = vec4(col, clamp(mx * 2.6, 0.0, 1.0));
   #include <colorspace_fragment>
 }
 `;
@@ -524,7 +700,7 @@ void main() {
 `;
 
 export class HoloCardStage {
-  constructor(container, assetBase, cardName = '一念萌煞') {
+  constructor(container, assetBase, cardName = '哈欠惊雷') {
     this.container = container;
     this.assetBase = assetBase.endsWith('/') ? assetBase : assetBase + '/';
     this.cardName = cardName;
@@ -547,12 +723,15 @@ export class HoloCardStage {
     this.spinIntroRad = 0;
     this.autoPhase = -Math.PI * 0.5;
     this.depthScale = 1.0;
+    this.targetLight = new THREE.Vector3(-1.2, 1.6, 3.2);
+    this.curLight = new THREE.Vector3(-1.2, 1.6, 3.2);
 
     this.sharedU = {
       uTime: { value: 0 },
       uProgress: { value: 0 },
-      uFoil: { value: 0.85 },
+      uFoil: { value: 0.90 },
       uViewDir: { value: new THREE.Vector3(0, 0, 1) },
+      uLightPos: { value: new THREE.Vector3(-1.2, 1.6, 3.2) },
     };
   }
 
@@ -592,20 +771,29 @@ export class HoloCardStage {
       t.anisotropy = maxAniso;
       return t;
     };
+    const loadData = async (name) => {
+      const t = await loader.loadAsync(this.assetBase + name);
+      t.colorSpace = THREE.NoColorSpace;
+      t.anisotropy = maxAniso;
+      return t;
+    };
 
     const [
       f1T, f2T, f3T, f4T, f5T,
-      skySunT, skyStormT, shrineSunT, shrineStormT,
+      skySunT, skyStormT, shrineSunT, shrineStormT, shrineNormT,
       cushSunT, cushStormT, lightningT, shadowT,
-      sakuraT, rocksT, breathT, arOverlayT, cardBackT,
+      sakuraT, rocksT, breathT, thunderPopT,
+      cornersT, cornersNormT, arOverlayT, cardBackT,
     ] = await Promise.all([
       loadTex('cat_f1.webp'), loadTex('cat_f2.webp'), loadTex('cat_f3.webp'),
       loadTex('cat_f4.webp'), loadTex('cat_f5.webp'),
       loadTex('l1_sky_sun.webp'), loadTex('l1_sky_storm.webp'),
-      loadTex('l2_shrine_sun.webp'), loadTex('l2_shrine_storm.webp'),
+      loadTex('l2_shrine_sun.webp'), loadTex('l2_shrine_storm.webp'), loadData('l2_shrine_normal.webp'),
       loadTex('l3_cushion_sun.webp'), loadTex('l3_cushion_storm.webp'),
       loadTex('l3_lightning_halo.webp'), loadTex('cat_shadow.webp'),
-      loadTex('l5_fg_sakura.webp'), loadTex('l5_fg_rocks.webp'), loadTex('l5_plasma_breath.webp'),
+      loadTex('l5_fg_sakura.webp'), loadTex('l5_fg_rocks.webp'),
+      loadTex('l5_plasma_breath.webp'), loadTex('l5_thunder_popout.webp'),
+      loadTex('l5_corners.webp'), loadData('l5_corners_normal.webp'),
       loadTex('ar_overlay.webp'), loadTex('card_back.webp'),
     ]);
 
@@ -647,7 +835,7 @@ export class HoloCardStage {
     this.shrineMesh = addFront(new THREE.Mesh(
       planeGeom,
       new THREE.ShaderMaterial({
-        uniforms: { ...this.sharedU, tSun: { value: shrineSunT }, tStorm: { value: shrineStormT } },
+        uniforms: { ...this.sharedU, tSun: { value: shrineSunT }, tStorm: { value: shrineStormT }, tNormal: { value: shrineNormT } },
         vertexShader: BASE_VERT, fragmentShader: SHRINE_FRAG, transparent: true, depthWrite: false, ...portalStencil,
       })
     ));
@@ -709,15 +897,15 @@ export class HoloCardStage {
     arMesh.renderOrder = 17;
 
     const clearcoatMesh = addFront(new THREE.Mesh(
-      makeRoundedPlaneGeom(CARD_W - 0.04, CARD_H - 0.04, CARD_R - 0.02),
+      makeRoundedPlaneGeom(CARD_W, CARD_H, CARD_R),
       new THREE.ShaderMaterial({
         uniforms: { ...this.sharedU },
         vertexShader: BASE_VERT, fragmentShader: CLEARCOAT_FRAG, transparent: true, depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.AdditiveBlending, ...portalStencil,
       })
     ));
-    clearcoatMesh.position.z = Z_BASE.clearcoat;
-    clearcoatMesh.renderOrder = 10;
+    clearcoatMesh.position.z = 0.28;
+    clearcoatMesh.renderOrder = 16;
 
     this.catMesh = addFront(new THREE.Mesh(
       planeGeom,
@@ -766,6 +954,34 @@ export class HoloCardStage {
     this.breathMesh.scale.setScalar(1.06);
     this.breathMesh.renderOrder = 15;
 
+    // 4-Corner Sculpted 24K Gold Cloud-Dragon & Thunder-Fret Break-Frame Mounts (matches 干饭四天王 series DNA!)
+    this.cornersMesh = addFront(new THREE.Mesh(
+      makeRoundedPlaneGeom(CARD_W, CARD_H, CARD_R * 1.08),
+      new THREE.ShaderMaterial({
+        uniforms: { ...this.sharedU, tAlbedo: { value: cornersT }, tNormal: { value: cornersNormT } },
+        vertexShader: BASE_VERT, fragmentShader: CORNERS_PBR_FRAG, transparent: true, depthWrite: false,
+      })
+    ));
+    this.cornersMesh.position.z = 0.46;
+    this.cornersMesh.scale.setScalar(1.045);
+    this.cornersMesh.renderOrder = 21;
+
+    // UNCLIPPED BREAK-FRAME DRAGON-BREATH THUNDER BLAST (pivot locked directly at cat's roaring mouth!)
+    // Blasts 2+ full world units OUT PAST the right golden card bezel into dark air at F4->F5!
+    const popGeom = new THREE.PlaneGeometry(5.5, 3.1);
+    popGeom.translate(1.48, -0.24, 0);
+    this.thunderPopMesh = addFront(new THREE.Mesh(
+      popGeom,
+      new THREE.ShaderMaterial({
+        uniforms: { ...this.sharedU, tPop: { value: thunderPopT } },
+        vertexShader: BASE_VERT, fragmentShader: THUNDER_POPOUT_FRAG, transparent: true, depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+    ));
+    this.thunderPopMesh.position.set(1.34, 0.18, 0.56);
+    this.thunderPopMesh.rotation.z = 0.14;
+    this.thunderPopMesh.renderOrder = 22;
+
     const backMesh = new THREE.Mesh(
       makeRoundedPlaneGeom(CARD_W - 0.04, CARD_H - 0.04, CARD_R - 0.02),
       new THREE.ShaderMaterial({
@@ -799,17 +1015,19 @@ export class HoloCardStage {
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      this.targetLight.set(nx * 3.2, ny * 4.0, 3.2);
+
       if (this.dragging) {
         this.targetAngleDeg = THREE.MathUtils.clamp(this.targetAngleDeg + (e.clientX - this.lastPtr.x) * 0.24, -26, 26);
         this.targetPitchDeg = THREE.MathUtils.clamp(this.targetPitchDeg + (e.clientY - this.lastPtr.y) * 0.14, -16, 16);
         this.lastPtr.x = e.clientX;
         this.lastPtr.y = e.clientY;
       } else if (!this.autoPlay && this.hoverActive) {
-        const rect = el.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
         this.targetAngleDeg = THREE.MathUtils.clamp(nx * 24.0, -25, 25);
-        this.targetPitchDeg = THREE.MathUtils.clamp(ny * 12.0, -14, 14);
+        this.targetPitchDeg = THREE.MathUtils.clamp(-ny * 12.0, -14, 14);
       }
     });
     el.addEventListener('pointerup', () => { this.dragging = false; });
@@ -832,6 +1050,10 @@ export class HoloCardStage {
       this.rocksMesh.scale.setScalar(0.95);
       this.breathMesh.position.set(0.0, 0.0, 0.28);
       this.breathMesh.scale.setScalar(0.96);
+      this.cornersMesh.position.z = 0.28;
+      this.cornersMesh.scale.setScalar(0.95);
+      this.thunderPopMesh.position.set(1.22, 0.18, 0.30);
+      this.thunderPopMesh.scale.setScalar(0.42);
     } else {
       this.sakuraMesh.position.z = 0.12 + (Z_BASE.sakura - 0.12) * s;
       this.sakuraMesh.scale.setScalar(1.07);
@@ -839,6 +1061,10 @@ export class HoloCardStage {
       this.rocksMesh.scale.setScalar(1.07);
       this.breathMesh.position.set(0.10, 0.0, 0.14 + (Z_BASE.breath - 0.14) * s);
       this.breathMesh.scale.setScalar(1.06);
+      this.cornersMesh.position.z = 0.46;
+      this.cornersMesh.scale.setScalar(1.045);
+      this.thunderPopMesh.position.set(1.34, 0.18, 0.56);
+      this.thunderPopMesh.scale.setScalar(1.0);
     }
   }
 
@@ -903,11 +1129,18 @@ export class HoloCardStage {
         this.autoPhase += dt * 0.65;
         this.targetAngleDeg = Math.sin(this.autoPhase) * 22.0;
         this.targetPitchDeg = Math.cos(this.autoPhase * 0.85) * 6.0;
+        this.targetLight.set(
+          Math.cos(this.autoPhase * 1.05) * 2.6,
+          Math.sin(this.autoPhase * 0.90) * 3.0,
+          3.2
+        );
       }
 
       const k = 1.0 - Math.exp(-dt * 9.5);
       this.angleDeg = THREE.MathUtils.lerp(this.angleDeg, this.targetAngleDeg, k);
       this.pitchDeg = THREE.MathUtils.lerp(this.pitchDeg, this.targetPitchDeg, k);
+      this.curLight.lerp(this.targetLight, 1.0 - Math.exp(-dt * 11.0));
+      this.sharedU.uLightPos.value.copy(this.curLight);
       this.flipRad = THREE.MathUtils.lerp(this.flipRad, this.targetFlipRad, 1.0 - Math.exp(-dt * 7.5));
       this.spinIntroRad = THREE.MathUtils.lerp(this.spinIntroRad, 0, 1.0 - Math.exp(-dt * 6.2));
       if (Math.abs(this.spinIntroRad) < 0.002) this.spinIntroRad = 0;
