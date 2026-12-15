@@ -140,7 +140,7 @@ def evidence_quality_summary(gaps: list[str]) -> str:
     joined = " ".join(gaps).lower()
     if "source-language" in joined and "page-ui-language" in joined:
         return "页面 UI 语言不是证据语言，但 raw evidence 已从 source-language status title/detail-expanded 捕获；正式链路未使用 UI 自动翻译文本。"
-    if "no 2026-06-08 posts visible" in joined or "no-new-items" in joined:
+    if re.search(r"no \d{4}-\d{2}-\d{2} posts visible", joined) or "no-new-items" in joined:
         return "已通过注册 X 可见面检查，本日未发现可写入的新增原帖。"
     return "存在非致命抓取说明；正式写入仍以合格 raw evidence 为准。"
 

@@ -115,7 +115,7 @@ function renderPocketPageContent(pageObj, isLeftBackFace) {
   const grid = document.createElement('div');
   grid.className = 'pocket-grid';
 
-  pageObj.slots.forEach((card) => {
+  (pageObj?.slots ?? [null, null, null, null]).forEach((card) => {
     const slot = document.createElement('div');
     slot.className = 'pocket-slot';
     if (!card) {

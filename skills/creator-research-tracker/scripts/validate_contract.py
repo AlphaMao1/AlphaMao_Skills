@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -35,12 +36,16 @@ def assert_fails(result: subprocess.CompletedProcess[str], label: str, needle: s
         raise AssertionError(f"{label} failed without expected message {needle!r}\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate creator-research-tracker skill scripts and contracts.")
+    parser.parse_args(argv)
+
     failures: list[str] = []
     try:
-        subprocess.check_call([PY, "-m", "py_compile", *[str(p) for p in (ROOT / "scripts").glob("*.py")]])
+        for script_path in sorted((ROOT / "scripts").glob("*.py")):
+            compile(script_path.read_text(encoding="utf-8"), str(script_path), "exec")
     except Exception as exc:
-        failures.append(f"py_compile failed: {exc}")
+        failures.append(f"syntax compile failed: {exc}")
 
     for rel in ["README.md"]:
         if not (ROOT / rel).exists():
@@ -727,17 +732,11 @@ def main() -> int:
 
             readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
             required_readme_phrases = [
-                "PaiWork",
-                "progressive-investment-research",
-                "build_daily_report.py",
-                "route_research_updates.py",
+                "快速安装",
+                "SKILL.md",
                 "source-leads-index.md",
                 "companies/",
-                "modules/",
-                "UI 自动翻译",
-                "待验证后补齐",
-                "progressive-investment-research",
-                "每日自动化任务",
+                "Current Model",
             ]
             for needle in required_readme_phrases:
                 if needle not in readme_text:

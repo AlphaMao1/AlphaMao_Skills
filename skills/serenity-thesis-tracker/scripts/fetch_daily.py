@@ -236,13 +236,15 @@ def write_ids(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def filter_daily(rows: list[dict[str, Any]], report_date: dt.date, since_hours: int) -> list[dict[str, Any]]:
-    cutoff = utc_now() - dt.timedelta(hours=since_hours)
+    now = utc_now()
+    use_rolling_window = report_date >= now.date()
+    cutoff = now - dt.timedelta(hours=since_hours)
     selected: list[dict[str, Any]] = []
     for row in rows:
         created = parse_iso(str(row.get("created_at") or ""))
         if created is None:
             continue
-        if created.date() == report_date or created >= cutoff:
+        if created.date() == report_date or (use_rolling_window and created >= cutoff):
             selected.append(row)
     return sorted(selected, key=lambda item: item.get("created_at", ""), reverse=True)
 

@@ -372,19 +372,20 @@ def logic_for_item(item: dict[str, Any], company: dict[str, str] | None = None) 
             f"该更新涉及 {name} 的组合、13F、short、put 或 bearish 表达。"
             "研究含义不是直接形成多空判断，而是先回到一手持仓/期权披露，拆清股票、put/call、名义敞口、实际方向和时间窗口。"
         )
+    creator_label = str(item.get("display_name") or item.get("creator") or "该博主").strip() or "该博主"
     if "5%" in text and ("sive" in text or "sivers" in text):
         return (
-            "Serenity 将 JPMorgan 持有 Sivers 超过 5% 解读为小流通盘首次出现大型机构买入信号；"
+            f"{creator_label} 将 JPMorgan 持有 Sivers 超过 5% 解读为小流通盘首次出现大型机构买入信号；"
             "它支持的是 CPO/光子学供应链关注度上升这一 source lead，而不是已经验证的基本面结论。"
         )
     if "800v" in text or "300376" in text:
         if company is None:
             return (
-                "Serenity 的 800V DC 相关讨论提供了一组候选公司清单。核心机制是：如果 AI 数据中心供电架构向 800V DC 迁移，"
+                f"{creator_label} 的 800V DC 相关讨论提供了一组候选公司清单。核心机制是：如果 AI 数据中心供电架构向 800V DC 迁移，"
                 "功率半导体、功率模块、保护器件和相关电力电子公司可能成为后续筛选对象；但这仍是 source list，不是推荐，也不是已验证受益链。"
             )
         return (
-            f"{name} 出现在 Serenity 800V DC 相关众包名单或讨论中。逻辑含义是：NVDA/AI 数据中心向 800V DC 供电架构迁移可能带来电力半导体、功率模块和保护器件候选公司清单；"
+            f"{name} 出现在 {creator_label} 800V DC 相关众包名单或讨论中。逻辑含义是：NVDA/AI 数据中心向 800V DC 供电架构迁移可能带来电力半导体、功率模块和保护器件候选公司清单；"
             "但这是 source list，不是推荐，也不是已验证受益链。"
         )
     return str(item.get("summary") or "待拆解 source lead")
