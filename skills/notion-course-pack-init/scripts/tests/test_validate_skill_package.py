@@ -20,6 +20,7 @@ class ValidateSkillPackageTests(unittest.TestCase):
 
     def test_current_core_package_passes(self) -> None:
         self.assertEqual([], MODULE.validate(self.source))
+        self.assertEqual([], MODULE.validate(self.source, require_readme=True))
 
     def test_missing_workspace_asset_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -35,7 +36,7 @@ class ValidateSkillPackageTests(unittest.TestCase):
             shutil.copytree(self.source, target)
             (target / "README.md").write_text("# Incomplete\n", encoding="utf-8")
             errors = MODULE.validate(target, require_readme=True)
-            self.assertTrue(any("三种使用路径" in error for error in errors))
+            self.assertTrue(any("## 快速安装" in error for error in errors))
 
 
 if __name__ == "__main__":

@@ -1,39 +1,39 @@
 # Pick Movie Theater
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**Stop guessing whether IMAX, Dolby Cinema, CINITY, or LED is actually worth the trip — match a movie's real release format to exact auditorium hardware, live showtimes, and the best seat zone.**
+**看电影前不再瞎猜 IMAX、杜比影院、CINITY 还是 LED 到底值不值得跑一趟——同时核对影片真实制式、具体影厅硬件与实时场次，帮你选对影院和好座位。**
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Ticket apps slap flashy badges like "IMAX", "Dolby", or "Giant Screen" onto showtimes, yet two IMAX halls in the same city can have completely different screen sizes, projectors, and aspect ratios — and half the time a movie wasn't even filmed to take advantage of the premium format you're paying extra for.
+购票 App 上满屏都是“IMAX / 杜比 / 巨幕”标签，但同一座城市里两个 IMAX 厅的银幕尺寸、激光放映机和画幅可能天差地别；很多时候影片本身根本没拍对应画幅，多花钱跑远路其实完全不值。
 
-**Pick Movie Theater** checks the movie itself, the exact hall hardware (not just the theater chain), and real showtimes near you, then gives you a clear recommendation balancing picture/sound quality against travel time.
+**Pick Movie Theater** 会把影片真实规格、你附近影院的**具体厅号硬件**和当日实时排片一起查清楚，再结合路程远近给你一个明白的影院和选座建议。
 
-## What You Get
+## 你会得到什么
 
-- **A clear movie format check** — tells you whether the film actually benefits from IMAX, Dolby Vision/Atmos, CINITY, or Cinema LED, or if a standard good hall is smarter.
-- **Exact hall-level comparison** — verifies the specific auditorium number and hardware specs alongside live showtimes in your area.
-- **Practical seat-zone advice** — recommends the ideal row/zone first, and pinpoints exact seats if you share a seating screenshot.
+- **看懂这部片子该选什么制式**——区分实拍画幅、国内发行母版和各制式增益，告诉你到底值不值得上特种厅。
+- **精确到具体影厅的对比推荐**——不只看影院牌子，而是核验具体厅号、硬件规格与实时场次，帮你权衡画质音效和通勤距离。
+- **务实的选座区间建议**——先给出推荐排数与区域；如果你贴一张实时选座图，再帮你挑出具体最优座位。
 
-## Quick Install
+## 快速安装
 
 ```bash
 npx skills add AlphaMao1/AlphaMao_Skills --skill pick-movie-theater
 ```
 
-Example prompt:
+使用示例：
 
-> *"I want to watch [Movie Name] this Saturday afternoon near [District/City]. Which cinema and exact auditorium should I book, and roughly which rows are best?"*
+> *“这周六下午想在[城市/商圈]看《电影名》，帮我挑画质音效最好、路程别太远的影院和具体影厅，再说下大概选第几排。”*
 
 ---
 
 ## For AI Agents & Developers
 
-- **Four-Object Verification**: Independently checks film release spec, cinema venue, exact auditorium number/hardware, and live showtime — never assuming chain marketing applies to every hall.
-- **Respects Site Boundaries**: Never bypasses logins, CAPTCHAs, or ticketing walls, and never auto-locks seats or runs checkout.
-- **Full Protocol & Tests**: See [`SKILL.md`](./SKILL.md), `references/`, `scripts/`, and unit tests in `tests/`.
+- **四对象独立核验**：影片规格 × 影院 × 具体厅号硬件 × 实时场次分别核实，不盲信院线宣传标签。
+- **合规边界**：不绕过登录、验证码或购票墙，不执行自动锁座或下单操作。
+- **完整协议与测试**：详见 [`SKILL.md`](./SKILL.md)、`references/`、`scripts/` 及 `tests/` 单元测试。
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE).*
+*隶属 [AlphaMao_Skills](../../) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE)。*

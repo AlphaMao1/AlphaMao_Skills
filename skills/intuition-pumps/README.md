@@ -1,39 +1,39 @@
-# Intuition Pumps
+# Intuition Pumps（直觉泵）
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**When your thinking is stuck or an argument feels slippery, pull the right thinking tool from Daniel Dennett's 77 intuition pumps and apply it directly to your problem.**
+**当思考卡壳、被似是而非的论证绕晕，或 AI 一直在浅层打转时，从丹尼特《直觉泵》77 个思考工具里匹配最对症的工具直接破局。**
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Reading a book of thinking frameworks is easy; remembering *which* tool applies when you're actually stuck in a messy debate, a fuzzy product strategy, or a circular AI reasoning loop is hard.
+读完一本思维方法书很容易，但真遇到具体难题——写报告卡住、双方各说各话、概念界定模糊，或者 AI 推理陷入死循环——时，很难立刻想起来该用哪一把工具。
 
-**Intuition Pumps** turns all 77 tools from Daniel Dennett's *Intuition Pumps and Other Tools for Thinking* into an interactive thinking partner that diagnoses *what kind of stuck* you are first, picks the sharpest tool for that exact shape of problem, and produces concrete outputs — steel-manning rewrites, counterexamples, boundary tests, or hidden-jump checks — instead of vague philosophy.
+**Intuition Pumps** 把哲学家丹尼特《直觉泵和其他思考工具》全书 77 个工具做成了可按需调用的交互式思考助手：先看清你的问题卡在哪种结构，再挑最锋利的工具上手拆解，输出**可检查的钢铁人改写、反例、边界测试或隐蔽跳步排查**，而不是空泛的哲学感想。
 
-## What You Get
+## 你会得到什么
 
-- **Fast diagnosis & tool matching** — describes your problem shape first and recommends **1 best-fit tool + 4 alternatives** before diving in.
-- **Concrete, checkable outputs** — rewrites weak arguments into their strongest form (Rapoport's Rules), exposes hidden hand-waving ("skyhooks"), or stress-tests definitions with edge cases.
-- **Complete 77-tool library** — every single tool from all 8 sections of the book, with clear origin context and step-by-step procedures.
+- **先诊断问题形状，再推荐工具**——每次先给出 **1 个最匹配工具 + 4 个备选**，由你挑定后再展开，不一次灌一堆概念。
+- **落地可检的拆解结果**——帮你用拉波波特法则把对手观点改写到最强再反驳、揪出论证里凭空出现的“天钩”假设，或用极端边界测试定义是否成立。
+- **完整 77 张工具卡**——覆盖全书八大章节，每一张卡片都保留原书背景与清晰操作步骤。
 
-## Quick Install
+## 快速安装
 
 ```bash
 npx skills add AlphaMao1/AlphaMao_Skills --skill intuition-pumps
 ```
 
-Example prompt:
+使用示例：
 
-> *"We've been debating whether AI agents replace SaaS or just become a UI layer on top of it, and both sides are talking past each other. Pick the best Intuition Pump tool to untangle this."*
+> *“大家一直在争论 AI Agent 会消灭 SaaS 还是只是套在 SaaS 外面的新交互层，两边总在鸡同鸭讲。帮我从直觉泵里挑一个最合适的工具把这件事拆清楚。”*
 
 ---
 
 ## For AI Agents & Developers
 
-- **Problem-Shape Routing**: Classifies issues across argumentation, concepts, explanation, perspective, evolution, consciousness, agency, and metacognition before suggesting tools.
-- **Progressive Disclosure**: Loads only the selected tool card from `references/` on demand so the context window stays lean.
-- **Full Protocol**: See [`SKILL.md`](./SKILL.md) and `references/` for the 77 tool cards and routing rules.
+- **问题形状路由**：按论证、概念、解释、视角、演化、意识、能动性与元认知八类结构定位工具。
+- **渐进式加载**：先路由再按需读取 `references/` 下的单张工具卡，避免上下文膨胀。
+- **完整协议**：详见 [`SKILL.md`](./SKILL.md) 与 `references/` 目录。
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE).*
+*隶属 [AlphaMao_Skills](../../) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](../../LICENSE)。*

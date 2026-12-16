@@ -1,38 +1,38 @@
 # UI Showreel Forge
 
-**English** | [简体中文](README.zh-CN.md)
+**简体中文** | [English](README.en.md)
 
-**Turn static UI screenshots into visually consistent product demo videos — keep device frames, lighting, colors, and angles locked across every shot when generating with Kling or Omni.**
+**把静态 UI 截图做成画风统一的产品宣传视频——解决可灵（Kling）/ Omni 图生视频跨镜头变色、变形与透视漂移问题。**
 
-## Why This Exists
+## 为什么做这个 Skill
 
-Anyone who has tried feeding product screenshots directly into AI video generators knows the frustration: shot 1 looks sharp, shot 2 randomly changes the device bezel, background lighting, or UI colors, and by shot 3 it no longer looks like the same product.
+试过把产品截图直接丢给 AI 视频模型做宣传片的人都踩过同一个坑：第一镜挺惊艳，切到第二镜设备边框、环境光和界面配色就悄悄变了，到第三镜已经完全不像同一个产品。
 
-**UI Showreel Forge** solves cross-shot visual drift with a **chained-keyframe workflow**: each generated frame becomes the physical reference for the next shot, pairing clean establish frames with motion/effect frames and compiling ready-to-paste director scripts for AI image-to-video models.
+**UI Showreel Forge** 用一套**链式垫图（Chained Keyframe）**导演工作流解决跨镜漂移：让上一帧成为下一帧的物理视觉参考，先把干净的画面载体定稳，再叠加运镜与特效，最终编译成可直接粘贴给可灵 / Omni 使用的分镜导演脚本。
 
-## What You Get
+## 你会得到什么
 
-- **A complete product showreel storyboard** planned directly from your raw UI screenshots.
-- **Consistent cross-shot keyframes** — locks device geometry, surface materials, lighting, and perspective from shot to shot instead of letting the AI improvise.
-- **Model-ready director scripts** — outputs structured camera movement, pacing, and transition prompts ready for Kling / Omni image-to-video pipelines.
+- **完整产品 Showreel 分镜规划**——直接从你的原始 UI 截图规划节奏与镜头衔接。
+- **跨镜头稳定的关键帧提示词**——牢牢锁住设备外形、材质、布光与透视关系，不再让模型每切一镜就自由发挥。
+- **开箱即用的视频模型导演脚本**——输出带运镜方式、时长节奏与转场提示的结构化脚本，适配可灵 / Omni 图生视频工作流。
 
-## Quick Install
+## 快速安装
 
 ```bash
 npx skills add AlphaMao1/AlphaMao_Skills --skill ui-showreel-forge
 ```
 
-Example prompt:
+使用示例：
 
-> *"Here are 4 screenshots of my desktop app. Plan a 20-second product showreel using chained keyframes and generate the shot-by-shot Kling director prompts."*
+> *“这是我产品的 4 张界面截图，帮我策划一条 20 秒的产品演示 Showreel，用链式垫图法生成连贯关键帧和可灵导演脚本。”*
 
 ---
 
 ## For AI Agents & Developers
 
-- **Chained-Keyframe Method**: Grounds every subsequent frame on the previous frame's visual carrier, separating establish frames from effect frames before compiling motion scripts.
-- **Full Protocol**: See [`SKILL.md`](./SKILL.md) and `references/` for shot templates, visual-continuity checks, and Kling/Omni prompt specs.
+- **链式垫图与建立帧/效果帧配对**：先锁定 UI 载体一致性，再逐镜串联运镜与视觉转场。
+- **完整协议**：详见 [`SKILL.md`](./SKILL.md) 与 `references/` 目录。
 
 ---
 
-*Part of [AlphaMao_Skills](../../README.md) · More tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE).*
+*隶属 [AlphaMao_Skills](../../) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](./LICENSE)。*
