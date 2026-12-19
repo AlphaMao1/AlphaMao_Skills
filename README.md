@@ -4,7 +4,7 @@
   <img alt="AlphaMao Skills" src="./assets/banner_light.png" width="100%">
 </picture>
 
-**简体中文** | [English](README.en.md)
+**简体中文** | **[English README →](README.en.md)** · *Open-source AI Agent Skills (`SKILL.md`) for Claude Code, Codex, Cursor & Kiro*
 
 **从真实日常工作流里长出来的开源 AI Agent Skills——把宠物照片变成真 3D 立体全息闪卡与电子卡册、把复杂合同拆成状态机穷举死锁与锁死区、持续追踪优质博主不漏信号、用直觉泵拆解卡壳难题、把一本书/一门课变成不会断片的持久学习空间、把静态 UI 截图做成画风统一的演示视频，甚至帮你挑对电影院和影厅。**
 

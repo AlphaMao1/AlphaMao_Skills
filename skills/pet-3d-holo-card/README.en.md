@@ -6,6 +6,8 @@
 
 > **[Try the Live Interactive 3D Card Demo](https://alphamao1.github.io/AlphaMao_Skills/)** *(Single-card `哈欠惊雷` WebGL2 demo — drag or tilt to transform from calm sunlit shrine into roaring break-frame dragon thunder, or toggle the `GEM MT 10` Magnetic Grading Slab!)*
 
+![Live 3D WebGL2 Tilt Transformation and GEM MT 10 Slab Demo](./assets/demo_holo_card.gif)
+
 ![Three Pet 3D Holo Cards Showcase](./assets/showcase_trio.jpg)
 
 ---

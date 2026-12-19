@@ -6,6 +6,8 @@
 
 > **[点此在线试玩 3D 交互闪卡](https://alphamao1.github.io/AlphaMao_Skills/)** *（单卡《哈欠惊雷》在线 WebGL2 体验版——拖动或倾转卡面即可触发乖萌晴日 ⇄ 喷雷破窗 5 帧丝滑切换，并支持一键装入 `GEM MT 10` 磁吸保护盒！）*
 
+![《哈欠惊雷》3D 倾转变脸与磁吸保护盒实机演示](./assets/demo_holo_card.gif)
+
 ![三张宠物 3D 立体全息闪卡展示](./assets/showcase_trio.jpg)
 
 ---

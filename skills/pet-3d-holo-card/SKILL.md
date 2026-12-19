@@ -1,6 +1,6 @@
 ---
 name: pet-3d-holo-card
-description: "用 1–2 张真实宠物照片，结合 Nano Banana 3 的语义分层、多帧一致性与 1:1 法线贴图能力，制作 4×MSAA 真 3D 立体全息闪卡与实体翻页电子卡册；支持「双态多帧动作变脸」与「单态强景深手电筒法线扫光」两大模式，多宠默认按只语义分拆，严格保真宠物原貌与系列统一闪卡基因。"
+description: "Turn 1-2 real pet photos into museum-grade 4xMSAA WebGL2 3D holographic collectible cards and a 3D leather flip-page binder using Nano Banana 3 semantic layering, 1:1 normal-map handheld flashlight lighting, dual-state 5-frame animation, and break-frame VFX. 用 1–2 张真实宠物照片，结合 Nano Banana 3 的语义分层、多帧一致性与 1:1 法线贴图能力，制作 4×MSAA 真 3D 立体全息闪卡与实体翻页电子卡册。"
 ---
 
 # Pet 3D Holo Card（宠物真 3D 立体全息闪卡制作流）

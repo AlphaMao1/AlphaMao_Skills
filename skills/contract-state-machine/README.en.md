@@ -4,6 +4,8 @@
 
 **Stop asking AI to guess contract risks from free-form text — turn complex deal agreements into executable state machines to exhaust every possible sequence of events, expose mid-deal deadlocks and counterparty lock-in traps, and verify your redline fixes before signing.**
 
+![Formal Contract State Machine Verification — Twitter-Musk $44B Merger Case Study](./assets/demo_fsm_audit.gif)
+
 ## Why This Exists
 
 When an M&A agreement, investment SPA/SHA, escrow arrangement, or repurchase contract goes through five rounds of redlines across multiple linked documents, two failures happen immediately:

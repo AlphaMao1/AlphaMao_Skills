@@ -1,6 +1,6 @@
 ---
 name: contract-state-machine
-description: "用确定性静态校验与形式化状态机穷举审查复杂交易合同（并购、投融资 SPA/SHA、对赌回购、担保质押、长周期商事协议）：自动清洗 Word 增删痕与批注、抽取全生命周期三权状态模型、通过确定性脚本穷举全路径与对手锁死区、执行改稿补丁前后回归并用交付门禁输出零代码黑话的因果链报告。不用于简单错别字校对、通用法条问答或无博弈结构的模板填空。当需要通过状态机分析对复杂合同执行形式化验证或对抗式审查时使用。"
+description: "Formal state-machine verification and deterministic static linting for complex transaction contracts (M&A, SPA/SHA, earn-out/repurchase, escrow, multi-round redlines): cleans Word tracked changes and comments, exhaustively enumerates reachable deal paths and counterparty lock-in traps in zero-dependency Python, and regression-tests redline patches before signing. 用确定性静态校验与形式化状态机穷举审查复杂交易合同（并购、投融资 SPA/SHA、对赌回购、担保质押）：自动清洗 Word 修订痕、穷举全路径与对手锁死区、回归验证改稿补丁并输出零黑话因果链报告。"
 ---
 
 # 合同状态机审查（Contract State Machine）
